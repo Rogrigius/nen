@@ -3,178 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Приглашение на день рождения Иришки</title>
-<meta name="description" content="19.12.26 в 17:00, кафе «Блиц», ул. Натуралистов 4">
+<title>ИРИШКА — спецвыпуск ко дню рождения</title>
+<meta name="description" content="Приглашение на день рождения Иришки: 19.12.26 в 17:00, кафе «Блиц», ул. Натуралистов 4. Дресс-код — стиль 90-х">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Oswald:wght@400;600;700&family=Caveat:wght@700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg1: #2b1a3d;
-    --bg2: #5a2a5e;
-    --gold: #f3d38b;
-    --pink: #ffb3c7;
-    --text: #fff7ef;
-    --card: rgba(255, 255, 255, 0.08);
-    --border: rgba(243, 211, 139, 0.35);
+    --pink: #ff1f8e;
+    --yellow: #ffe600;
+    --cyan: #00c8d7;
+    --red: #e3002b;
+    --ink: #141014;
+    --paper: #fff8ee;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  html { background: var(--bg1); }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(circle at 20% 10%, #7a3b74 0%, transparent 45%),
-                radial-gradient(circle at 85% 90%, #3d2a6b 0%, transparent 50%),
-                linear-gradient(160deg, var(--bg1), var(--bg2));
-  }
   body {
-    font-family: "Montserrat", system-ui, sans-serif;
-    color: var(--text);
+    background: #2a2226 repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px);
+    color: var(--ink);
+    font-family: "PT Serif", Georgia, serif;
+    padding: 24px 12px 48px;
     display: flex;
-    justify-content: center;
-    padding: 40px 16px 60px;
-    overflow-x: hidden;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
   }
-  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-
-  .card {
-    position: relative;
-    z-index: 1;
+  .page {
     width: 100%;
     max-width: 520px;
-    background: var(--card);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    padding: 44px 28px 36px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-    animation: rise 1s ease-out both;
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-
-  .balloons { font-size: 44px; letter-spacing: 6px; margin-bottom: 8px; }
-  .balloons span { display: inline-block; animation: float 3s ease-in-out infinite; }
-  .balloons span:nth-child(2) { animation-delay: .5s; }
-  .balloons span:nth-child(3) { animation-delay: 1s; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    font-size: 13px;
-    color: var(--gold);
-    font-weight: 600;
-  }
-  h1 {
-    font-family: "Great Vibes", cursive;
-    font-weight: 400;
-    font-size: clamp(56px, 16vw, 84px);
-    line-height: 1.1;
-    margin: 6px 0 4px;
-    background: linear-gradient(90deg, var(--gold), var(--pink), var(--gold));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    background-size: 200% auto;
-    animation: shine 6s linear infinite;
-  }
-  @keyframes shine { to { background-position: 200% center; } }
-
-  .datetime {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin: 22px 0 8px;
-  }
-  .pill {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px 20px;
-    background: rgba(0, 0, 0, 0.15);
-  }
-  .pill b { display: block; font-size: 26px; font-weight: 600; color: var(--gold); }
-  .pill small { font-size: 12px; opacity: .75; text-transform: uppercase; letter-spacing: 2px; }
-
-  .countdown { display: flex; justify-content: center; gap: 10px; margin: 18px 0 6px; }
-  .countdown div { min-width: 64px; }
-  .countdown b { display: block; font-size: 28px; font-weight: 300; }
-  .countdown small { font-size: 11px; opacity: .65; text-transform: uppercase; letter-spacing: 1px; }
-  .countdown-note { font-size: 13px; opacity: .7; margin-bottom: 8px; }
-
-  .divider { margin: 26px auto; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-
-  .section { margin-bottom: 26px; }
-  .section h2 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  .section .icon { font-size: 28px; margin-bottom: 6px; }
-  .section p { font-size: 16px; line-height: 1.6; font-weight: 300; }
-  .section p strong { font-weight: 600; }
-
-  .btn {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background .2s, color .2s;
-  }
-  .btn:hover { background: var(--gold); color: var(--bg1); }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-
-  .dress-title {
-    font-family: "Great Vibes", cursive;
-    font-size: 40px;
-    color: var(--pink);
-    margin-bottom: 14px;
-  }
-  .dress-title span { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 30px; color: var(--gold); }
-  .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .gallery button {
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2);
+    position: relative;
     overflow: hidden;
-    padding: 0;
-    background: none;
-    cursor: zoom-in;
-    aspect-ratio: 3 / 4;
   }
-  .gallery img {
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, transparent 35%, transparent 70%, rgba(255,255,255,.12) 100%);
+  }
+
+  /* ---------- Обложка ---------- */
+  .cover {
+    aspect-ratio: 3 / 4.2;
+    min-height: 640px;
+    color: #fff;
+    container-type: inline-size;
+    animation: drop .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+  .cover > img.bg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform .3s;
+    object-position: center 40%;
   }
-  .gallery button:hover img { transform: scale(1.05); }
-  .gallery-hint { font-size: 12px; opacity: .6; margin-top: 8px; }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(20,0,20,.55) 0%, rgba(20,0,20,0) 30%, rgba(20,0,20,0) 55%, rgba(20,0,20,.75) 100%);
+  }
+  .cover > *:not(.bg) { position: relative; z-index: 2; }
+
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 14px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .masthead {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 18.5cqw;
+    line-height: .9;
+    text-align: center;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    color: var(--pink);
+    text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(0,0,0,.25);
+    margin-top: 6px;
+  }
+  .tagline {
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.7);
+  }
+
+  .coverlines {
+    position: absolute !important;
+    left: 14px;
+    bottom: 18px;
+    width: 68%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+  }
+  .hl {
+    display: inline;
+    padding: 2px 7px;
+    line-height: 1.5;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .cl-big { font-size: 34px; font-weight: 700; line-height: 1; }
+  .cl-big .hl { background: var(--yellow); color: var(--ink); line-height: 1.25; }
+  .cl-date { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: min(9cqw, 46px); text-transform: none; line-height: 1; white-space: nowrap; text-shadow: 3px 3px 0 var(--pink); }
+  .cl { font-size: 15px; font-weight: 600; max-width: 100%; }
+  .cl .hl.pink { background: var(--pink); color: #fff; }
+  .cl .hl.cyan { background: var(--cyan); color: var(--ink); }
+  .cl .hl.white { background: #fff; color: var(--ink); }
+  .cl small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 1px; margin-top: 2px; text-shadow: 0 1px 3px #000; text-transform: none; }
+
+  .burst {
+    position: absolute !important;
+    right: 10px;
+    top: 34%;
+    width: 112px;
+    height: 112px;
+    background: var(--yellow);
+    color: var(--red);
+    clip-path: polygon(50% 0%, 61% 13%, 77% 5%, 80% 21%, 97% 22%, 90% 38%, 100% 50%, 90% 62%, 97% 78%, 80% 79%, 77% 95%, 61% 87%, 50% 100%, 39% 87%, 23% 95%, 20% 79%, 3% 78%, 10% 62%, 0% 50%, 10% 38%, 3% 22%, 20% 21%, 23% 5%, 39% 13%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    line-height: 1.05;
+    transform: rotate(12deg);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .burst b { display: block; font-size: 20px; }
+  @keyframes pulse { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(12deg) scale(1.08); } }
+
+  .barcode {
+    position: absolute !important;
+    right: 14px;
+    bottom: 18px;
+    background: #fff;
+    padding: 6px 6px 3px;
+    color: var(--ink);
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .barcode div {
+    width: 74px;
+    height: 34px;
+    background: repeating-linear-gradient(90deg, #000 0 2px, #fff 2px 3px, #000 3px 4px, #fff 4px 7px, #000 7px 10px, #fff 10px 11px, #000 11px 12px, #fff 12px 15px);
+  }
+
+  /* ---------- Внутренние страницы ---------- */
+  .inner { padding: 26px 22px 30px; }
+  .runhead {
+    display: flex;
+    justify-content: space-between;
+    font-family: "Oswald", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+  }
+  .rubric {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--yellow);
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+  .rubric.pink { background: var(--pink); color: #fff; }
+  .rubric.cyan { background: var(--cyan); color: var(--ink); }
+  h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -.5px;
+    margin-bottom: 14px;
+  }
+  h2 em { color: var(--pink); }
+  .lead { font-style: italic; font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
+
+  .contents { border: 3px double var(--ink); padding: 16px 16px 10px; margin-bottom: 4px; }
+  .contents h3 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: 28px; color: var(--pink); margin-bottom: 8px; }
+  .contents a { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px dashed rgba(0,0,0,.3); color: inherit; text-decoration: none; }
+  .contents a span { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 22px; color: var(--pink); min-width: 26px; }
+  .contents a:hover b { text-decoration: underline; }
+
+  .when { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+  .when div { padding: 12px 0; text-align: center; }
+  .when div + div { border-left: 1px solid var(--ink); }
+  .when b { display: block; font-family: "Playfair Display", serif; font-weight: 900; font-size: 38px; line-height: 1; }
+  .when small { font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .countdown-label { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; text-align: center; margin-bottom: 8px; }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+  .countdown div { background: var(--ink); color: var(--yellow); text-align: center; padding: 8px 0 6px; }
+  .countdown b { display: block; font-family: "Oswald", sans-serif; font-size: 28px; line-height: 1.1; }
+  .countdown small { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+
+  .where { display: flex; gap: 14px; align-items: center; background: var(--cyan); padding: 14px; margin-bottom: 16px; }
+  .where .pin { font-size: 34px; }
+  .where p { font-size: 16px; line-height: 1.4; }
+  .where p b { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 20px; letter-spacing: 1px; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    flex: 1 1 auto;
+    display: inline-block;
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    background: var(--pink);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn.alt { background: var(--yellow); color: var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+
+  .spread { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 6px; }
+  .spread figure {
+    margin: 0;
+    padding: 6px 6px 0;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    transition: transform .25s;
+  }
+  .spread figure:nth-child(1) { transform: rotate(-2.5deg); }
+  .spread figure:nth-child(2) { transform: rotate(2deg); }
+  .spread figure:nth-child(3) { transform: rotate(1.5deg); }
+  .spread figure:nth-child(4) { transform: rotate(-2deg); }
+  .spread figure:hover { transform: rotate(0) scale(1.03); }
+  .spread button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: zoom-in;
+  }
+  .spread img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .spread figcaption { font-family: "Caveat", cursive; font-size: 19px; line-height: 1.1; text-align: center; padding: 6px 2px 8px; }
+  .spread-hint { font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; text-align: center; opacity: .6; margin-top: 14px; }
+
+  .quote {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 1.25;
+    border-left: 6px solid var(--pink);
+    padding-left: 14px;
+    margin: 4px 0 12px;
+  }
+  .quote mark { background: var(--yellow); padding: 0 3px; }
+  .sign { font-family: "Caveat", cursive; font-size: 26px; color: var(--pink); text-align: right; }
+
+  .tip {
+    position: relative;
+    background: var(--yellow);
+    padding: 18px 16px 16px;
+    margin-top: 6px;
+    border: 2px solid var(--ink);
+  }
+  .tip .swap { font-size: 30px; margin-bottom: 6px; }
+  .tip p { font-size: 16px; line-height: 1.5; }
+
+  .finale { text-align: center; padding: 30px 22px 26px; background: var(--pink); color: #fff; }
+  .finale .big { font-family: "Playfair Display", serif; font-weight: 900; font-style: italic; font-size: 54px; line-height: 1; text-shadow: 3px 3px 0 var(--ink); }
+  .finale .imprint { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 14px; opacity: .85; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
 
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 10;
-    background: rgba(10, 5, 20, 0.9);
+    background: rgba(10, 5, 10, .92);
     display: none;
     align-items: center;
     justify-content: center;
@@ -182,74 +320,113 @@
     cursor: zoom-out;
   }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lightbox img { max-width: 100%; max-height: 100%; border: 8px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
-  .footer { font-family: "Great Vibes", cursive; font-size: 30px; color: var(--pink); margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) {
+    .cover, .burst { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 </head>
 <body>
-<canvas id="confetti"></canvas>
 
-<main class="card">
-  <div class="balloons"><span>🎈</span><span>🎂</span><span>🎈</span></div>
-  <div class="eyebrow">Приглашение на день рождения</div>
-  <h1>Иришки</h1>
+<header class="page cover">
+  <img class="bg" src="dresscode/2.jpg" alt="">
+  <div class="topline"><span>Спецвыпуск №19</span><span>Декабрь 2026</span><span>Цена: ваше присутствие</span></div>
+  <h1 class="masthead">ИРИШКА</h1>
+  <div class="tagline">журнал о самой яркой вечеринке года</div>
 
-  <div class="datetime">
-    <div class="pill"><b>19.12.26</b><small>суббота</small></div>
-    <div class="pill"><b>17:00</b><small>начало</small></div>
+  <div class="burst"><span><b>19.12</b>только<br>один<br>вечер!</span></div>
+
+  <div class="coverlines">
+    <div class="cl-big"><span class="hl">День рождения!</span></div>
+    <div class="cl-date">19.12.26 · 17:00</div>
+    <div class="cl"><span class="hl pink">Кафе «Блиц»: где пройдёт главная тусовка сезона</span></div>
+    <div class="cl"><span class="hl cyan">Дресс-код 90-х: лосины, варёнка и малиновые пиджаки</span><small>Фотосессия — стр. 4</small></div>
+    <div class="cl"><span class="hl white">Подарок мечты: эксклюзив</span></div>
   </div>
 
+  <div class="barcode"><div></div>191226</div>
+</header>
+
+<article class="page inner reveal">
+  <div class="runhead"><span>ИРИШКА</span><span>Декабрь 2026</span><span>стр. 2</span></div>
+  <div class="contents">
+    <h3>В номере</h3>
+    <a href="#when"><span>3</span><div><b>Когда и где.</b> Дата, время и адрес вечеринки</div></a>
+    <a href="#dress"><span>4</span><div><b>Мода.</b> Дресс-код: стиль 90-х</div></a>
+    <a href="#gift"><span>6</span><div><b>Эксклюзив.</b> Подарок мечты</div></a>
+    <a href="#tip"><span>7</span><div><b>Совет эксперта.</b> Что принести вместо цветов</div></a>
+  </div>
+</article>
+
+<article class="page inner reveal" id="when">
+  <div class="runhead"><span>Событие</span><span>стр. 3</span></div>
+  <div class="rubric">Светская хроника</div>
+  <h2>Приглашение на др <em>Иришки</em></h2>
+
+  <div class="when">
+    <div><b>19.12.26</b><small>суббота</small></div>
+    <div><b>17:00</b><small>начало</small></div>
+  </div>
+
+  <div class="countdown-label" id="countdown-label">До выхода номера осталось</div>
   <div class="countdown" id="countdown" aria-live="polite">
     <div><b id="d">–</b><small>дней</small></div>
     <div><b id="h">–</b><small>часов</small></div>
     <div><b id="m">–</b><small>минут</small></div>
     <div><b id="s">–</b><small>секунд</small></div>
   </div>
-  <div class="countdown-note" id="countdown-note">до праздника</div>
 
-  <div class="btns">
-    <button class="btn" id="add-calendar" type="button">Добавить в календарь</button>
+  <div class="where">
+    <div class="pin">📍</div>
+    <p><b>Кафе «Блиц»</b><br>ул. Натуралистов, 4</p>
   </div>
 
-  <div class="divider"></div>
-
-  <section class="section">
-    <div class="icon">📍</div>
-    <h2>Адрес</h2>
-    <p>Кафе <strong>«Блиц»</strong><br>ул. Натуралистов, 4</p>
+  <div class="btns">
     <a class="btn" target="_blank" rel="noopener"
-       href="https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2%204%2C%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%91%D0%BB%D0%B8%D1%86">Открыть на карте</a>
-  </section>
+       href="https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2%204%2C%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%91%D0%BB%D0%B8%D1%86">Открыть карту</a>
+    <button class="btn alt" id="add-calendar" type="button">В календарь</button>
+  </div>
+</article>
 
-  <section class="section">
-    <div class="icon">🕺📼💃</div>
-    <h2>Дресс-код</h2>
-    <div class="dress-title">стиль <span>90-х</span></div>
-    <div class="gallery">
-      <button type="button"><img src="dresscode/1.jpg" alt="Девушки в спортивных олимпийках, ярких лосинах и гетрах" loading="lazy"></button>
-      <button type="button"><img src="dresscode/2.jpg" alt="Девушки в джинсовых куртках, леопарде, сетке и ярких гетрах" loading="lazy"></button>
-      <button type="button"><img src="dresscode/3.jpg" alt="Парни в малиновом пиджаке с цепью и в спортивном костюме" loading="lazy"></button>
-      <button type="button"><img src="dresscode/4.jpg" alt="Парни в кожаных куртках, варёнке и спортивных штанах" loading="lazy"></button>
-    </div>
-    <div class="gallery-hint">Нажмите на фото, чтобы увеличить</div>
-  </section>
+<article class="page inner reveal" id="dress">
+  <div class="runhead"><span>Мода</span><span>стр. 4–5</span></div>
+  <div class="rubric pink">Тренд сезона</div>
+  <h2>Дресс-код: <em>стиль 90-х</em></h2>
+  <p class="lead">Яркие лосины, гетры, олимпийки, варёнка, кожанки и малиновые пиджаки — достаём из шкафа всё самое смелое!</p>
 
-  <section class="section">
-    <div class="icon">🎁</div>
-    <h2>Подарок</h2>
-    <p>У меня есть мечта, поэтому идеально подойдёт <strong>финансовая поддержка</strong> с вашей стороны</p>
-  </section>
+  <div class="spread">
+    <figure><button type="button"><img src="dresscode/1.jpg" alt="Девушки в спортивных олимпийках, ярких лосинах и гетрах" loading="lazy"></button><figcaption>олимпийки + лосины</figcaption></figure>
+    <figure><button type="button"><img src="dresscode/2.jpg" alt="Девушки в джинсовых куртках, леопарде, сетке и ярких гетрах" loading="lazy"></button><figcaption>леопард, сетка, гетры</figcaption></figure>
+    <figure><button type="button"><img src="dresscode/3.jpg" alt="Парни в малиновом пиджаке с цепью и в спортивном костюме" loading="lazy"></button><figcaption>малиновый пиджак</figcaption></figure>
+    <figure><button type="button"><img src="dresscode/4.jpg" alt="Парни в кожаных куртках, варёнке и спортивных штанах" loading="lazy"></button><figcaption>кожанка + варёнка</figcaption></figure>
+  </div>
+  <div class="spread-hint">Нажмите на фото, чтобы увеличить</div>
+</article>
 
-  <section class="section">
-    <div class="icon">💐 → 🍾</div>
-    <h2>Вместо цветов</h2>
-    <p>Цветы лучше заменить на <strong>бутылочку чего-то алкогольного</strong>. Бар пополнится, а цветы, к сожалению, завянут</p>
-  </section>
+<article class="page inner reveal" id="gift">
+  <div class="runhead"><span>Эксклюзив</span><span>стр. 6</span></div>
+  <div class="rubric cyan">Только у нас</div>
+  <h2>Подарок <em>мечты</em></h2>
+  <p class="quote">«У меня есть мечта, поэтому идеально подойдёт <mark>финансовая поддержка</mark> с вашей стороны»</p>
+  <div class="sign">— Иришка</div>
+</article>
 
-  <div class="divider"></div>
-  <div class="footer">Жду вас!</div>
-</main>
+<article class="page inner reveal" id="tip">
+  <div class="runhead"><span>Советы</span><span>стр. 7</span></div>
+  <div class="rubric">Совет эксперта</div>
+  <h2>Вместо <em>цветов</em></h2>
+  <div class="tip">
+    <div class="swap">💐 → 🍾</div>
+    <p>Цветы лучше заменить на <b>бутылочку чего-то алкогольного</b>. Бар пополнится, а цветы, к сожалению, завянут</p>
+  </div>
+</article>
+
+<footer class="page finale reveal">
+  <div class="big">Жду вас!</div>
+  <div class="imprint">Подписано в печать 19.12.26 · Тираж: только для своих</div>
+</footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Фото дресс-кода"><img alt=""></div>
 
@@ -269,7 +446,7 @@
     let diff = EVENT - new Date();
     if (diff <= 0) {
       document.getElementById("countdown").style.display = "none";
-      document.getElementById("countdown-note").textContent = "Праздник уже начался! 🎉";
+      document.getElementById("countdown-label").textContent = "Номер уже вышел — праздник начался! 🎉";
       return;
     }
     const d = Math.floor(diff / 864e5); diff %= 864e5;
@@ -299,7 +476,7 @@
       "DTEND:20261219T200000Z",
       "SUMMARY:День рождения Иришки 🎂",
       "LOCATION:Кафе «Блиц»\\, ул. Натуралистов 4",
-      "DESCRIPTION:Подарок — финансовая поддержка мечты. Вместо цветов — бутылочка чего-то алкогольного.",
+      "DESCRIPTION:Дресс-код — стиль 90-х. Подарок — финансовая поддержка мечты. Вместо цветов — бутылочка чего-то алкогольного.",
       "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Завтра др Иришки!", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
@@ -311,7 +488,7 @@
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = lightbox.querySelector("img");
-  document.querySelectorAll(".gallery button").forEach(btn => {
+  document.querySelectorAll(".spread button").forEach(btn => {
     btn.addEventListener("click", () => {
       const img = btn.querySelector("img");
       lightboxImg.src = img.src;
@@ -322,32 +499,10 @@
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
 
-  (function confetti() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const c = document.getElementById("confetti"), ctx = c.getContext("2d");
-    const colors = ["#f3d38b", "#ffb3c7", "#ffffff", "#c9a7ff", "#ff8fab"];
-    let W, H;
-    const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
-    resize(); addEventListener("resize", resize);
-    const parts = Array.from({ length: 90 }, () => ({
-      x: Math.random() * W, y: Math.random() * H - H,
-      r: 3 + Math.random() * 5, vy: 0.6 + Math.random() * 1.4,
-      vx: -0.5 + Math.random(), rot: Math.random() * 6, vr: -0.05 + Math.random() * 0.1,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    }));
-    (function frame() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of parts) {
-        p.y += p.vy; p.x += p.vx; p.rot += p.vr;
-        if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = p.color; ctx.globalAlpha = 0.8;
-        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-        ctx.restore();
-      }
-      requestAnimationFrame(frame);
-    })();
-  })();
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
