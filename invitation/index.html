@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение на день рождения Иришки</title>
+<meta name="description" content="19.12.26 в 17:00, кафе «Блиц», ул. Натуралистов 4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #2b1a3d;
+    --bg2: #5a2a5e;
+    --gold: #f3d38b;
+    --pink: #ffb3c7;
+    --text: #fff7ef;
+    --card: rgba(255, 255, 255, 0.08);
+    --border: rgba(243, 211, 139, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  html { background: var(--bg1); }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 20% 10%, #7a3b74 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, #3d2a6b 0%, transparent 50%),
+                linear-gradient(160deg, var(--bg1), var(--bg2));
+  }
+  body {
+    font-family: "Montserrat", system-ui, sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px 60px;
+    overflow-x: hidden;
+  }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 44px 28px 36px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: rise 1s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+  .balloons { font-size: 44px; letter-spacing: 6px; margin-bottom: 8px; }
+  .balloons span { display: inline-block; animation: float 3s ease-in-out infinite; }
+  .balloons span:nth-child(2) { animation-delay: .5s; }
+  .balloons span:nth-child(3) { animation-delay: 1s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  h1 {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: clamp(56px, 16vw, 84px);
+    line-height: 1.1;
+    margin: 6px 0 4px;
+    background: linear-gradient(90deg, var(--gold), var(--pink), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .datetime {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0 8px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.15);
+  }
+  .pill b { display: block; font-size: 26px; font-weight: 600; color: var(--gold); }
+  .pill small { font-size: 12px; opacity: .75; text-transform: uppercase; letter-spacing: 2px; }
+
+  .countdown { display: flex; justify-content: center; gap: 10px; margin: 18px 0 6px; }
+  .countdown div { min-width: 64px; }
+  .countdown b { display: block; font-size: 28px; font-weight: 300; }
+  .countdown small { font-size: 11px; opacity: .65; text-transform: uppercase; letter-spacing: 1px; }
+  .countdown-note { font-size: 13px; opacity: .7; margin-bottom: 8px; }
+
+  .divider { margin: 26px auto; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+  .section { margin-bottom: 26px; }
+  .section h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .section .icon { font-size: 28px; margin-bottom: 6px; }
+  .section p { font-size: 16px; line-height: 1.6; font-weight: 300; }
+  .section p strong { font-weight: 600; }
+
+  .btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: var(--gold); color: var(--bg1); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  .dress-title {
+    font-family: "Great Vibes", cursive;
+    font-size: 40px;
+    color: var(--pink);
+    margin-bottom: 14px;
+  }
+  .dress-title span { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 30px; color: var(--gold); }
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gallery button {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+    aspect-ratio: 3 / 4;
+  }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .3s;
+  }
+  .gallery button:hover img { transform: scale(1.05); }
+  .gallery-hint { font-size: 12px; opacity: .6; margin-top: 8px; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(10, 5, 20, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+
+  .footer { font-family: "Great Vibes", cursive; font-size: 30px; color: var(--pink); margin-top: 10px; }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<main class="card">
+  <div class="balloons"><span>🎈</span><span>🎂</span><span>🎈</span></div>
+  <div class="eyebrow">Приглашение на день рождения</div>
+  <h1>Иришки</h1>
+
+  <div class="datetime">
+    <div class="pill"><b>19.12.26</b><small>суббота</small></div>
+    <div class="pill"><b>17:00</b><small>начало</small></div>
+  </div>
+
+  <div class="countdown" id="countdown" aria-live="polite">
+    <div><b id="d">–</b><small>дней</small></div>
+    <div><b id="h">–</b><small>часов</small></div>
+    <div><b id="m">–</b><small>минут</small></div>
+    <div><b id="s">–</b><small>секунд</small></div>
+  </div>
+  <div class="countdown-note" id="countdown-note">до праздника</div>
+
+  <div class="btns">
+    <button class="btn" id="add-calendar" type="button">Добавить в календарь</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="icon">📍</div>
+    <h2>Адрес</h2>
+    <p>Кафе <strong>«Блиц»</strong><br>ул. Натуралистов, 4</p>
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2%204%2C%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%91%D0%BB%D0%B8%D1%86">Открыть на карте</a>
+  </section>
+
+  <section class="section">
+    <div class="icon">🕺📼💃</div>
+    <h2>Дресс-код</h2>
+    <div class="dress-title">стиль <span>90-х</span></div>
+    <div class="gallery">
+      <button type="button"><img src="dresscode/1.jpg" alt="Девушки в спортивных олимпийках, ярких лосинах и гетрах" loading="lazy"></button>
+      <button type="button"><img src="dresscode/2.jpg" alt="Девушки в джинсовых куртках, леопарде, сетке и ярких гетрах" loading="lazy"></button>
+      <button type="button"><img src="dresscode/3.jpg" alt="Парни в малиновом пиджаке с цепью и в спортивном костюме" loading="lazy"></button>
+      <button type="button"><img src="dresscode/4.jpg" alt="Парни в кожаных куртках, варёнке и спортивных штанах" loading="lazy"></button>
+    </div>
+    <div class="gallery-hint">Нажмите на фото, чтобы увеличить</div>
+  </section>
+
+  <section class="section">
+    <div class="icon">🎁</div>
+    <h2>Подарок</h2>
+    <p>У меня есть мечта, поэтому идеально подойдёт <strong>финансовая поддержка</strong> с вашей стороны</p>
+  </section>
+
+  <section class="section">
+    <div class="icon">💐 → 🍾</div>
+    <h2>Вместо цветов</h2>
+    <p>Цветы лучше заменить на <strong>бутылочку чего-то алкогольного</strong>. Бар пополнится, а цветы, к сожалению, завянут</p>
+  </section>
+
+  <div class="divider"></div>
+  <div class="footer">Жду вас!</div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Фото дресс-кода"><img alt=""></div>
+
+<script>
+  // Minsk time, UTC+3
+  const EVENT = new Date("2026-12-19T17:00:00+03:00");
+
+  function plural(n, forms) {
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return forms[2];
+    if (b > 1 && b < 5) return forms[1];
+    if (b === 1) return forms[0];
+    return forms[2];
+  }
+
+  function tick() {
+    let diff = EVENT - new Date();
+    if (diff <= 0) {
+      document.getElementById("countdown").style.display = "none";
+      document.getElementById("countdown-note").textContent = "Праздник уже начался! 🎉";
+      return;
+    }
+    const d = Math.floor(diff / 864e5); diff %= 864e5;
+    const h = Math.floor(diff / 36e5);  diff %= 36e5;
+    const m = Math.floor(diff / 6e4);   diff %= 6e4;
+    const s = Math.floor(diff / 1e3);
+    const set = (id, v, forms) => {
+      const el = document.getElementById(id);
+      el.textContent = v;
+      el.nextElementSibling.textContent = plural(v, forms);
+    };
+    set("d", d, ["день", "дня", "дней"]);
+    set("h", h, ["час", "часа", "часов"]);
+    set("m", m, ["минута", "минуты", "минут"]);
+    set("s", s, ["секунда", "секунды", "секунд"]);
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  document.getElementById("add-calendar").addEventListener("click", () => {
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Irishka//Birthday//RU",
+      "BEGIN:VEVENT",
+      "UID:irishka-birthday-20261219@invite",
+      "DTSTAMP:20261201T000000Z",
+      "DTSTART:20261219T140000Z",
+      "DTEND:20261219T200000Z",
+      "SUMMARY:День рождения Иришки 🎂",
+      "LOCATION:Кафе «Блиц»\\, ул. Натуралистов 4",
+      "DESCRIPTION:Подарок — финансовая поддержка мечты. Вместо цветов — бутылочка чего-то алкогольного.",
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Завтра др Иришки!", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "dr-irishki.ics" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = lightbox.querySelector("img");
+  document.querySelectorAll(".gallery button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add("open");
+    });
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+  (function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = document.getElementById("confetti"), ctx = c.getContext("2d");
+    const colors = ["#f3d38b", "#ffb3c7", "#ffffff", "#c9a7ff", "#ff8fab"];
+    let W, H;
+    const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+    resize(); addEventListener("resize", resize);
+    const parts = Array.from({ length: 90 }, () => ({
+      x: Math.random() * W, y: Math.random() * H - H,
+      r: 3 + Math.random() * 5, vy: 0.6 + Math.random() * 1.4,
+      vx: -0.5 + Math.random(), rot: Math.random() * 6, vr: -0.05 + Math.random() * 0.1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    (function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+        if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.globalAlpha = 0.8;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    })();
+  })();
+</script>
+</body>
+</html>
