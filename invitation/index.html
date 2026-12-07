@@ -58,6 +58,7 @@
     will-change: transform;
   }
   .leaf.flipped { visibility: hidden; }
+  .leaf.turning .back { visibility: visible; }
   .front, .back, .shade-lift, .shade-cast {
     position: absolute;
     inset: 0;
@@ -75,6 +76,7 @@
   }
   .front::-webkit-scrollbar { display: none; }
   .back {
+    visibility: hidden;
     transform: rotateY(180deg);
     background: linear-gradient(270deg, rgba(0,0,0,.18), transparent 25%), var(--paper);
     display: flex;
@@ -93,6 +95,35 @@
     background: linear-gradient(90deg, rgba(255,255,255,.15) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.55) 100%);
   }
   .shade-cast { pointer-events: none; opacity: 0; background: #000; }
+  .more {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    pointer-events: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(180deg, rgba(255,248,238,0), var(--paper) 70%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .more span {
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--pink);
+    padding: 4px 10px;
+    animation: nudge 1.4s ease-in-out infinite;
+  }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  .leaf.has-more .more { opacity: 1; }
 
   /* ---------- Обложка ---------- */
   .cover { color: #fff; container-type: inline-size; overflow: hidden; }
@@ -214,7 +245,7 @@
   }
 
   /* ---------- Внутренние страницы ---------- */
-  .inner { padding: 22px 22px 30px; }
+  .inner { padding: 18px 20px 24px; }
   .runhead {
     display: flex;
     justify-content: space-between;
@@ -224,7 +255,7 @@
     text-transform: uppercase;
     border-bottom: 2px solid var(--ink);
     padding-bottom: 6px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .rubric {
     display: inline-block;
@@ -242,10 +273,10 @@
   h2 {
     font-family: "Playfair Display", serif;
     font-weight: 900;
-    font-size: 40px;
+    font-size: 36px;
     line-height: 1;
     letter-spacing: -.5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   h2 em { color: var(--pink); }
   .lead { font-style: italic; font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
@@ -259,40 +290,41 @@
   .editor .stamp { flex: none; width: 74px; height: 74px; border-radius: 50%; border: 3px solid var(--pink); color: var(--pink); display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.1; text-transform: uppercase; transform: rotate(-12deg); }
   .editor p { font-style: italic; font-size: 15px; line-height: 1.5; }
 
-  .when { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
-  .when div { padding: 12px 0; text-align: center; }
+  .when { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 12px; }
+  .when div { padding: 8px 0; text-align: center; }
   .when div + div { border-left: 1px solid var(--ink); }
-  .when b { display: block; font-family: "Playfair Display", serif; font-weight: 900; font-size: 38px; line-height: 1; }
+  .when b { display: block; font-family: "Playfair Display", serif; font-weight: 900; font-size: 34px; line-height: 1; }
   .when small { font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
   .countdown-label { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; text-align: center; margin-bottom: 8px; }
-  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
-  .countdown div { background: var(--ink); color: var(--yellow); text-align: center; padding: 8px 0 6px; }
-  .countdown b { display: block; font-family: "Oswald", sans-serif; font-size: 28px; line-height: 1.1; }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .countdown div { background: var(--ink); color: var(--yellow); text-align: center; padding: 6px 0 5px; }
+  .countdown b { display: block; font-family: "Oswald", sans-serif; font-size: 24px; line-height: 1.1; }
   .countdown small { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
-  .where { display: flex; gap: 14px; align-items: center; background: var(--cyan); padding: 14px; margin-bottom: 16px; color: inherit; text-decoration: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .where { display: flex; gap: 14px; align-items: center; background: var(--cyan); padding: 10px 12px; margin-bottom: 14px; color: inherit; text-decoration: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
   .where:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
   .where u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .where small { display: block; font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
-  .where .pin { font-size: 34px; }
-  .where p { font-size: 16px; line-height: 1.4; }
+  .where .pin { font-size: 30px; }
+  .where p { font-size: 15px; line-height: 1.35; }
   .where p b { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 20px; letter-spacing: 1px; }
 
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btns { display: flex; gap: 8px; }
   .btn {
     flex: 1 1 auto;
     display: inline-block;
     text-align: center;
     font-family: "Oswald", sans-serif;
     font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1.5px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    white-space: nowrap;
     text-transform: uppercase;
     text-decoration: none;
     color: #fff;
     background: var(--pink);
     border: 2px solid var(--ink);
     box-shadow: 4px 4px 0 var(--ink);
-    padding: 10px 14px;
+    padding: 10px 8px;
     cursor: pointer;
     transition: transform .1s, box-shadow .1s;
   }
@@ -396,6 +428,37 @@
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 100%; border: 8px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
+  @media (max-height: 760px) {
+    .quote { font-size: 22px; margin-bottom: 6px; }
+    .sign { font-size: 24px; line-height: 1; }
+    .rule { margin: 14px 0 12px; }
+    #gift h2 { font-size: 32px; }
+    .tip { padding: 12px 14px; }
+    .tip .swap { font-size: 24px; margin-bottom: 2px; }
+    .tip p { font-size: 16px; line-height: 1.4; }
+    .lead { font-size: 15px; margin-bottom: 12px; }
+    .spread { gap: 10px 12px; }
+    .spread img { aspect-ratio: 1 / 1; }
+    .spread figcaption { font-size: 17px; padding: 4px 2px 6px; }
+    .spread-hint { margin-top: 10px; }
+  }
+  @media (max-height: 600px) {
+    .inner { padding: 12px 16px 14px; }
+    .runhead { margin-bottom: 10px; }
+    h2 { font-size: 30px; margin-bottom: 10px; }
+    .rubric { margin-bottom: 8px; }
+    .when b { font-size: 28px; }
+    .countdown b { font-size: 20px; }
+    .countdown-label { margin-bottom: 6px; }
+    .where .pin { display: none; }
+    .quote { font-size: 20px; }
+    .rule { margin: 14px 0 12px; }
+    .tip { padding: 12px; }
+    .tip p { font-size: 15px; }
+    .contents h3 { font-size: 28px; }
+    .contents a { padding: 7px 0; font-size: 15px; }
+    .editor { margin-top: 14px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .book, .burst { animation: none; }
   }
@@ -592,13 +655,29 @@
     back.textContent = "ИРИШКА · №45";
     const lift = document.createElement("div"); lift.className = "shade-lift";
     const cast = document.createElement("div"); cast.className = "shade-cast";
-    leaf.append(back, lift, cast);
+    const more = document.createElement("div"); more.className = "more";
+    more.innerHTML = "<span>↓ листайте вниз</span>";
+    leaf.append(back, more, lift, cast);
+    const front = leaf.querySelector(".front");
+    front.addEventListener("scroll", () => checkMore(leaf), { passive: true });
     leaf.style.zIndex = 100 - i;
   });
+
+  function checkMore(leaf) {
+    const f = leaf.querySelector(".front");
+    leaf.classList.toggle("has-more", f.scrollHeight - f.clientHeight - f.scrollTop > 8);
+  }
+  const checkAll = () => leaves.forEach(checkMore);
+  addEventListener("resize", checkAll);
+  addEventListener("load", checkAll);
+  if (document.fonts) document.fonts.ready.then(checkAll);
+  book.querySelectorAll("img").forEach(img => img.addEventListener("load", checkAll));
+  checkAll();
 
   function setLeaf(i, p, { animate = false, tilt = 0, dur = DUR } = {}) {
     const leaf = leaves[i];
     leaf.classList.remove("flipped");
+    leaf.classList.toggle("turning", animate || (p > 0 && p < 1));
     const tr = animate && dur ? `${dur}ms cubic-bezier(.3,.6,.25,1)` : "0s";
     leaf.style.transition = `transform ${tr}`;
     leaf.style.transform = `rotateY(${-180 * p}deg) rotateZ(${tilt}deg)`;
@@ -615,6 +694,7 @@
 
   function settle(i, p, dur = DUR) {
     setTimeout(() => {
+      leaves[i].classList.remove("turning");
       if (p === 1) leaves[i].classList.add("flipped");
       leaves[i].style.zIndex = p === 1 ? i : 100 - i;
     }, dur + 20);
@@ -751,7 +831,7 @@
     const peek = () => {
       if (interacted || busy || cur !== 0) return;
       setLeaf(0, 0.12, { animate: true, dur: 450, tilt: -3 });
-      setTimeout(() => { if (!interacted && cur === 0 && !drag) setLeaf(0, 0, { animate: true, dur: 450 }); }, 500);
+      setTimeout(() => { if (!interacted && cur === 0 && !drag) { setLeaf(0, 0, { animate: true, dur: 450 }); settle(0, 0, 450); } }, 500);
     };
     setTimeout(peek, 1600);
     setTimeout(peek, 5000);
