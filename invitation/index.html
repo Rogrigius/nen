@@ -2,9 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ИРИШКА — спецвыпуск ко дню рождения</title>
 <meta name="description" content="Приглашение на день рождения Иришки: 19.12.26 в 17:00, кафе «Блиц», ул. Натуралистов 4. Дресс-код — стиль 90-х">
+<meta name="theme-color" content="#1b1518">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📼</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Oswald:wght@400;600;700&family=Caveat:wght@700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -16,43 +18,83 @@
     --red: #e3002b;
     --ink: #141014;
     --paper: #fff8ee;
+    --w: min(520px, 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
   body {
-    background: #2a2226 repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px);
+    background: #1b1518 repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px);
     color: var(--ink);
     font-family: "PT Serif", Georgia, serif;
-    padding: 24px 12px 48px;
+    height: 100dvh;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
-  }
-  .page {
-    width: 100%;
-    max-width: 520px;
-    background: var(--paper);
-    box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2);
-    position: relative;
+    gap: 8px;
     overflow: hidden;
   }
-  .page::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, transparent 35%, transparent 70%, rgba(255,255,255,.12) 100%);
-  }
 
-  /* ---------- Обложка ---------- */
-  .cover {
-    aspect-ratio: 3 / 4.2;
-    min-height: 640px;
-    color: #fff;
-    container-type: inline-size;
+  /* ---------- Книга ---------- */
+  .book {
+    position: relative;
+    width: var(--w);
+    flex: 1 1 auto;
+    min-height: 0;
+    perspective: 2200px;
+    perspective-origin: 0% 50%;
+    touch-action: pan-y;
     animation: drop .9s cubic-bezier(.2,.8,.2,1) both;
   }
+  .book.dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
   @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+
+  .leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .leaf.flipped { visibility: hidden; }
+  .front, .back, .shade-lift, .shade-cast {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .front {
+    background: var(--paper);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.2);
+  }
+  .front::-webkit-scrollbar { display: none; }
+  .back {
+    transform: rotateY(180deg);
+    background: linear-gradient(270deg, rgba(0,0,0,.18), transparent 25%), var(--paper);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+    font-family: "Oswald", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(0,0,0,.35);
+    text-transform: uppercase;
+  }
+  .shade-lift {
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,.15) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.55) 100%);
+  }
+  .shade-cast { pointer-events: none; opacity: 0; background: #000; }
+
+  /* ---------- Обложка ---------- */
+  .cover { color: #fff; container-type: inline-size; overflow: hidden; }
   .cover > img.bg {
     position: absolute;
     inset: 0;
@@ -66,7 +108,9 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(20,0,20,.55) 0%, rgba(20,0,20,0) 30%, rgba(20,0,20,0) 55%, rgba(20,0,20,.75) 100%);
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.2) 0%, transparent 35%, transparent 70%, rgba(255,255,255,.1) 100%),
+      linear-gradient(180deg, rgba(20,0,20,.55) 0%, rgba(20,0,20,0) 30%, rgba(20,0,20,0) 50%, rgba(20,0,20,.8) 100%);
   }
   .cover > *:not(.bg) { position: relative; z-index: 2; }
 
@@ -100,7 +144,6 @@
     margin-top: 6px;
     text-shadow: 0 1px 4px rgba(0,0,0,.7);
   }
-
   .coverlines {
     position: absolute !important;
     left: 14px;
@@ -128,11 +171,10 @@
   .cl .hl.cyan { background: var(--cyan); color: var(--ink); }
   .cl .hl.white { background: #fff; color: var(--ink); }
   .cl small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 1px; margin-top: 2px; text-shadow: 0 1px 3px #000; text-transform: none; }
-
   .burst {
     position: absolute !important;
     right: 10px;
-    top: 34%;
+    top: 30%;
     width: 112px;
     height: 112px;
     background: var(--yellow);
@@ -152,7 +194,6 @@
   }
   .burst b { display: block; font-size: 20px; }
   @keyframes pulse { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(12deg) scale(1.08); } }
-
   .barcode {
     position: absolute !important;
     right: 14px;
@@ -172,7 +213,7 @@
   }
 
   /* ---------- Внутренние страницы ---------- */
-  .inner { padding: 26px 22px 30px; }
+  .inner { padding: 22px 22px 30px; }
   .runhead {
     display: flex;
     justify-content: space-between;
@@ -208,24 +249,25 @@
   h2 em { color: var(--pink); }
   .lead { font-style: italic; font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
 
-  .contents { border: 3px double var(--ink); padding: 16px 16px 10px; margin-bottom: 4px; }
-  .contents h3 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: 28px; color: var(--pink); margin-bottom: 8px; }
-  .contents a { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px dashed rgba(0,0,0,.3); color: inherit; text-decoration: none; }
-  .contents a span { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 22px; color: var(--pink); min-width: 26px; }
+  .contents { border: 3px double var(--ink); padding: 16px 16px 10px; }
+  .contents h3 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: 34px; color: var(--pink); margin-bottom: 8px; }
+  .contents a { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px dashed rgba(0,0,0,.3); color: inherit; text-decoration: none; font-size: 17px; }
+  .contents a span { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 26px; color: var(--pink); min-width: 26px; }
   .contents a:hover b { text-decoration: underline; }
+  .editor { margin-top: 22px; display: flex; gap: 14px; align-items: center; }
+  .editor .stamp { flex: none; width: 74px; height: 74px; border-radius: 50%; border: 3px solid var(--pink); color: var(--pink); display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.1; text-transform: uppercase; transform: rotate(-12deg); }
+  .editor p { font-style: italic; font-size: 15px; line-height: 1.5; }
 
   .when { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
   .when div { padding: 12px 0; text-align: center; }
   .when div + div { border-left: 1px solid var(--ink); }
   .when b { display: block; font-family: "Playfair Display", serif; font-weight: 900; font-size: 38px; line-height: 1; }
   .when small { font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-
   .countdown-label { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; text-align: center; margin-bottom: 8px; }
   .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
   .countdown div { background: var(--ink); color: var(--yellow); text-align: center; padding: 8px 0 6px; }
   .countdown b { display: block; font-family: "Oswald", sans-serif; font-size: 28px; line-height: 1.1; }
   .countdown small { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
-
   .where { display: flex; gap: 14px; align-items: center; background: var(--cyan); padding: 14px; margin-bottom: 16px; }
   .where .pin { font-size: 34px; }
   .where p { font-size: 16px; line-height: 1.4; }
@@ -266,15 +308,8 @@
   .spread figure:nth-child(3) { transform: rotate(1.5deg); }
   .spread figure:nth-child(4) { transform: rotate(-2deg); }
   .spread figure:hover { transform: rotate(0) scale(1.03); }
-  .spread button {
-    display: block;
-    width: 100%;
-    padding: 0;
-    background: none;
-    border: none;
-    cursor: zoom-in;
-  }
-  .spread img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .spread button { display: block; width: 100%; padding: 0; background: none; border: none; cursor: zoom-in; }
+  .spread img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; pointer-events: none; }
   .spread figcaption { font-family: "Caveat", cursive; font-size: 19px; line-height: 1.1; text-align: center; padding: 6px 2px 8px; }
   .spread-hint { font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; text-align: center; opacity: .6; margin-top: 14px; }
 
@@ -282,36 +317,189 @@
     font-family: "Playfair Display", serif;
     font-style: italic;
     font-weight: 700;
-    font-size: 25px;
+    font-size: 27px;
     line-height: 1.25;
     border-left: 6px solid var(--pink);
     padding-left: 14px;
     margin: 4px 0 12px;
   }
   .quote mark { background: var(--yellow); padding: 0 3px; }
-  .sign { font-family: "Caveat", cursive; font-size: 26px; color: var(--pink); text-align: right; }
+  .sign { font-family: "Caveat", cursive; font-size: 28px; color: var(--pink); text-align: right; }
 
-  .tip {
-    position: relative;
-    background: var(--yellow);
-    padding: 18px 16px 16px;
-    margin-top: 6px;
-    border: 2px solid var(--ink);
-  }
+  .tip { background: var(--yellow); padding: 18px 16px 16px; margin-top: 6px; border: 2px solid var(--ink); }
   .tip .swap { font-size: 30px; margin-bottom: 6px; }
-  .tip p { font-size: 16px; line-height: 1.5; }
+  .tip p { font-size: 17px; line-height: 1.5; }
 
-  .finale { text-align: center; padding: 30px 22px 26px; background: var(--pink); color: #fff; }
-  .finale .big { font-family: "Playfair Display", serif; font-weight: 900; font-style: italic; font-size: 54px; line-height: 1; text-shadow: 3px 3px 0 var(--ink); }
-  .finale .imprint { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 14px; opacity: .85; }
+  .finale {
+    background: var(--pink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 22px;
+    gap: 18px;
+  }
+  .finale .big { font-family: "Playfair Display", serif; font-weight: 900; font-style: italic; font-size: 68px; line-height: 1; text-shadow: 4px 4px 0 var(--ink); }
+  .finale .sub { font-family: "Oswald", sans-serif; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; }
+  .finale .imprint { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  .finale .barcode { position: static !important; }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-  .reveal.in { opacity: 1; transform: none; }
+  /* ---------- Навигация ---------- */
+  .nav, .deck { position: relative; z-index: 400; }
+  .nav {
+    width: var(--w);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #eee;
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav button {
+    width: 44px;
+    height: 36px;
+    font-size: 20px;
+    line-height: 1;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--pink);
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .nav button:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pink); }
+  .nav .label { text-align: center; }
+  .nav .label small { display: block; font-size: 10px; opacity: .6; letter-spacing: 1px; transition: opacity .4s; }
+
+  /* ---------- Кассетная дека ---------- */
+  .deck {
+    width: var(--w);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #4a4a4f, #232326);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.45);
+    color: #fff;
+  }
+  .cassette {
+    position: relative;
+    flex: none;
+    width: 112px;
+    height: 70px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #2a2a2e, #141416);
+    border: 2px solid #55555b;
+  }
+  .cassette .label {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 5px;
+    height: 44px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fff 0 34%, var(--pink) 34% 66%, var(--yellow) 66%);
+  }
+  .cassette .label span {
+    position: absolute;
+    left: 14px;
+    right: 4px;
+    top: 0;
+    font-family: "Caveat", cursive;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .cassette .label i {
+    position: absolute;
+    left: 3px;
+    top: 0;
+    font-style: normal;
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--pink);
+  }
+  .cassette .window {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 19px;
+    height: 24px;
+    border-radius: 12px;
+    background: #2d2a2a;
+    border: 2px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3px;
+    overflow: hidden;
+  }
+  .cassette .window::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 9px;
+    transform: translateY(-50%);
+    background: #4a2a1a;
+    border-radius: 4px;
+  }
+  .reel {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #111 0 3px, transparent 3.5px), repeating-conic-gradient(#eee 0 30deg, #777 30deg 60deg);
+    animation: spin 1.4s linear infinite;
+    animation-play-state: paused;
+  }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+  .deck.playing .reel { animation-play-state: running; }
+  .cassette .bottom {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 0;
+    height: 14px;
+    background: #3a3a40;
+    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  }
+  .deck-info { flex: 1; min-width: 0; }
+  .deck-info .side { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: .65; display: flex; align-items: center; gap: 6px; }
+  .led { width: 7px; height: 7px; border-radius: 50%; background: #551; box-shadow: none; transition: background .2s, box-shadow .2s; }
+  .deck.playing .led { background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; }
+  .deck-info .track { font-family: "Oswald", sans-serif; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 6px; }
+  .keys { display: flex; gap: 6px; }
+  .key {
+    flex: 1;
+    height: 32px;
+    font-size: 14px;
+    color: #222;
+    background: linear-gradient(180deg, #f2f2f2, #a8a8ad);
+    border: 1px solid #444;
+    border-radius: 4px;
+    box-shadow: 0 3px 0 #3a3a3e;
+    cursor: pointer;
+    transition: transform .06s, box-shadow .06s;
+  }
+  .key:active, .key.on { transform: translateY(2px); box-shadow: 0 1px 0 #3a3a3e; }
+  .key.on { background: linear-gradient(180deg, #ffd0e6, #ff7fbd); }
 
   .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 1000;
     background: rgba(10, 5, 10, .92);
     display: none;
     align-items: center;
@@ -322,117 +510,164 @@
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 100%; border: 8px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
+  @media (max-height: 640px) {
+    .cassette { width: 92px; height: 58px; }
+    .cassette .label { height: 36px; }
+    .cassette .window { top: 16px; height: 20px; left: 16px; right: 16px; }
+    .reel { width: 14px; height: 14px; }
+    .cassette .bottom { height: 10px; }
+    .key { height: 28px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .cover, .burst { animation: none; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .book, .burst { animation: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="page cover">
-  <img class="bg" src="dresscode/2.jpg" alt="">
-  <div class="topline"><span>Спецвыпуск №45</span><span>Декабрь 2026</span><span>Цена: ваше присутствие</span></div>
-  <h1 class="masthead">ИРИШКА</h1>
-  <div class="tagline">журнал о самой яркой вечеринке года</div>
+<main class="book" id="book" aria-live="polite">
 
-  <div class="burst"><span><b>19.12</b>только<br>один<br>вечер!</span></div>
+  <section class="leaf" aria-label="Обложка">
+    <div class="front cover">
+      <img class="bg" src="dresscode/2.jpg" alt="">
+      <div class="topline"><span>Спецвыпуск №45</span><span>Декабрь 2026</span><span>Цена: ваше присутствие</span></div>
+      <h1 class="masthead">ИРИШКА</h1>
+      <div class="tagline">журнал о самой яркой вечеринке года</div>
+      <div class="burst"><span><b>19.12</b>только<br>один<br>вечер!</span></div>
+      <div class="coverlines">
+        <div class="cl-big"><span class="hl">День рождения!</span></div>
+        <div class="cl-date">19.12.26 · 17:00</div>
+        <div class="cl"><span class="hl pink">Кафе «Блиц»: где пройдёт главная тусовка сезона</span></div>
+        <div class="cl"><span class="hl cyan">Дресс-код 90-х: лосины, варёнка и малиновые пиджаки</span><small>Фотосессия — стр. 4</small></div>
+        <div class="cl"><span class="hl white">Подарок мечты: эксклюзив</span></div>
+      </div>
+      <div class="barcode"><div></div>191226</div>
+    </div>
+  </section>
 
-  <div class="coverlines">
-    <div class="cl-big"><span class="hl">День рождения!</span></div>
-    <div class="cl-date">19.12.26 · 17:00</div>
-    <div class="cl"><span class="hl pink">Кафе «Блиц»: где пройдёт главная тусовка сезона</span></div>
-    <div class="cl"><span class="hl cyan">Дресс-код 90-х: лосины, варёнка и малиновые пиджаки</span><small>Фотосессия — стр. 4</small></div>
-    <div class="cl"><span class="hl white">Подарок мечты: эксклюзив</span></div>
+  <section class="leaf" aria-label="Содержание">
+    <div class="front inner">
+      <div class="runhead"><span>ИРИШКА</span><span>Декабрь 2026</span><span>стр. 2</span></div>
+      <div class="contents">
+        <h3>В номере</h3>
+        <a href="#when" data-goto="2"><span>3</span><div><b>Когда и где.</b> Дата, время и адрес вечеринки</div></a>
+        <a href="#dress" data-goto="3"><span>4</span><div><b>Мода.</b> Дресс-код: стиль 90-х</div></a>
+        <a href="#gift" data-goto="4"><span>5</span><div><b>Эксклюзив.</b> Подарок мечты</div></a>
+        <a href="#tip" data-goto="5"><span>6</span><div><b>Совет эксперта.</b> Что принести вместо цветов</div></a>
+      </div>
+      <div class="editor">
+        <div class="stamp">Только<br>для<br>своих</div>
+        <p>Листайте страницы пальцем, как настоящий журнал, а для настроения включите кассету внизу.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="when" aria-label="Когда и где">
+    <div class="front inner">
+      <div class="runhead"><span>Событие</span><span>стр. 3</span></div>
+      <div class="rubric">Светская хроника</div>
+      <h2>Приглашение на др <em>Иришки</em></h2>
+      <div class="when">
+        <div><b>19.12.26</b><small>суббота</small></div>
+        <div><b>17:00</b><small>начало</small></div>
+      </div>
+      <div class="countdown-label" id="countdown-label">До выхода номера осталось</div>
+      <div class="countdown" id="countdown">
+        <div><b id="d">–</b><small>дней</small></div>
+        <div><b id="h">–</b><small>часов</small></div>
+        <div><b id="m">–</b><small>минут</small></div>
+        <div><b id="s">–</b><small>секунд</small></div>
+      </div>
+      <div class="where">
+        <div class="pin">📍</div>
+        <p><b>Кафе «Блиц»</b><br>ул. Натуралистов, 4</p>
+      </div>
+      <div class="btns">
+        <a class="btn" target="_blank" rel="noopener"
+           href="https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2%204%2C%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%91%D0%BB%D0%B8%D1%86">Открыть карту</a>
+        <button class="btn alt" id="add-calendar" type="button">В календарь</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="dress" aria-label="Дресс-код">
+    <div class="front inner">
+      <div class="runhead"><span>Мода</span><span>стр. 4</span></div>
+      <div class="rubric pink">Тренд сезона</div>
+      <h2>Дресс-код: <em>стиль 90-х</em></h2>
+      <p class="lead">Яркие лосины, гетры, олимпийки, варёнка, кожанки и малиновые пиджаки — достаём из шкафа всё самое смелое!</p>
+      <div class="spread">
+        <figure><button type="button"><img src="dresscode/1.jpg" alt="Девушки в спортивных олимпийках, ярких лосинах и гетрах" loading="lazy"></button><figcaption>олимпийки + лосины</figcaption></figure>
+        <figure><button type="button"><img src="dresscode/2.jpg" alt="Девушки в джинсовых куртках, леопарде, сетке и ярких гетрах" loading="lazy"></button><figcaption>леопард, сетка, гетры</figcaption></figure>
+        <figure><button type="button"><img src="dresscode/3.jpg" alt="Парни в малиновом пиджаке с цепью и в спортивном костюме" loading="lazy"></button><figcaption>малиновый пиджак</figcaption></figure>
+        <figure><button type="button"><img src="dresscode/4.jpg" alt="Парни в кожаных куртках, варёнке и спортивных штанах" loading="lazy"></button><figcaption>кожанка + варёнка</figcaption></figure>
+      </div>
+      <div class="spread-hint">Нажмите на фото, чтобы увеличить</div>
+    </div>
+  </section>
+
+  <section class="leaf" id="gift" aria-label="Подарок">
+    <div class="front inner">
+      <div class="runhead"><span>Эксклюзив</span><span>стр. 5</span></div>
+      <div class="rubric cyan">Только у нас</div>
+      <h2>Подарок <em>мечты</em></h2>
+      <p class="quote">«У меня есть мечта, поэтому идеально подойдёт <mark>финансовая поддержка</mark> с вашей стороны»</p>
+      <div class="sign">— Иришка</div>
+    </div>
+  </section>
+
+  <section class="leaf" id="tip" aria-label="Вместо цветов">
+    <div class="front inner">
+      <div class="runhead"><span>Советы</span><span>стр. 6</span></div>
+      <div class="rubric">Совет эксперта</div>
+      <h2>Вместо <em>цветов</em></h2>
+      <div class="tip">
+        <div class="swap">💐 → 🍾</div>
+        <p>Цветы лучше заменить на <b>бутылочку чего-то алкогольного</b>. Бар пополнится, а цветы, к сожалению, завянут</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" aria-label="Задняя обложка">
+    <div class="front finale">
+      <div class="big">Жду вас!</div>
+      <div class="sub">19.12.26 · 17:00 · Кафе «Блиц»</div>
+      <div class="barcode"><div></div>191226</div>
+      <div class="imprint">Подписано в печать 19.12.26 · Тираж: только для своих</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button type="button" id="prev" aria-label="Предыдущая страница">‹</button>
+  <div class="label"><span id="page-label">Обложка</span><small id="swipe-hint">листайте пальцем ←</small></div>
+  <button type="button" id="next" aria-label="Следующая страница">›</button>
+</nav>
+
+<section class="deck" id="deck" aria-label="Кассетный плеер">
+  <div class="cassette" aria-hidden="true">
+    <div class="label"><i>A</i><span>Микс для Иришки '26</span></div>
+    <div class="window"><div class="reel"></div><div class="reel"></div></div>
+    <div class="bottom"></div>
   </div>
-
-  <div class="barcode"><div></div>191226</div>
-</header>
-
-<article class="page inner reveal">
-  <div class="runhead"><span>ИРИШКА</span><span>Декабрь 2026</span><span>стр. 2</span></div>
-  <div class="contents">
-    <h3>В номере</h3>
-    <a href="#when"><span>3</span><div><b>Когда и где.</b> Дата, время и адрес вечеринки</div></a>
-    <a href="#dress"><span>4</span><div><b>Мода.</b> Дресс-код: стиль 90-х</div></a>
-    <a href="#gift"><span>6</span><div><b>Эксклюзив.</b> Подарок мечты</div></a>
-    <a href="#tip"><span>7</span><div><b>Совет эксперта.</b> Что принести вместо цветов</div></a>
+  <div class="deck-info">
+    <div class="side"><span class="led"></span><span>Сторона А</span></div>
+    <div class="track" id="track-title">1. Танцуй до утра</div>
+    <div class="keys">
+      <button class="key" type="button" id="tape-prev" aria-label="Предыдущий трек">⏮</button>
+      <button class="key" type="button" id="tape-play" aria-label="Играть">▶</button>
+      <button class="key" type="button" id="tape-next" aria-label="Следующий трек">⏭</button>
+    </div>
   </div>
-</article>
-
-<article class="page inner reveal" id="when">
-  <div class="runhead"><span>Событие</span><span>стр. 3</span></div>
-  <div class="rubric">Светская хроника</div>
-  <h2>Приглашение на др <em>Иришки</em></h2>
-
-  <div class="when">
-    <div><b>19.12.26</b><small>суббота</small></div>
-    <div><b>17:00</b><small>начало</small></div>
-  </div>
-
-  <div class="countdown-label" id="countdown-label">До выхода номера осталось</div>
-  <div class="countdown" id="countdown" aria-live="polite">
-    <div><b id="d">–</b><small>дней</small></div>
-    <div><b id="h">–</b><small>часов</small></div>
-    <div><b id="m">–</b><small>минут</small></div>
-    <div><b id="s">–</b><small>секунд</small></div>
-  </div>
-
-  <div class="where">
-    <div class="pin">📍</div>
-    <p><b>Кафе «Блиц»</b><br>ул. Натуралистов, 4</p>
-  </div>
-
-  <div class="btns">
-    <a class="btn" target="_blank" rel="noopener"
-       href="https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2%204%2C%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%91%D0%BB%D0%B8%D1%86">Открыть карту</a>
-    <button class="btn alt" id="add-calendar" type="button">В календарь</button>
-  </div>
-</article>
-
-<article class="page inner reveal" id="dress">
-  <div class="runhead"><span>Мода</span><span>стр. 4–5</span></div>
-  <div class="rubric pink">Тренд сезона</div>
-  <h2>Дресс-код: <em>стиль 90-х</em></h2>
-  <p class="lead">Яркие лосины, гетры, олимпийки, варёнка, кожанки и малиновые пиджаки — достаём из шкафа всё самое смелое!</p>
-
-  <div class="spread">
-    <figure><button type="button"><img src="dresscode/1.jpg" alt="Девушки в спортивных олимпийках, ярких лосинах и гетрах" loading="lazy"></button><figcaption>олимпийки + лосины</figcaption></figure>
-    <figure><button type="button"><img src="dresscode/2.jpg" alt="Девушки в джинсовых куртках, леопарде, сетке и ярких гетрах" loading="lazy"></button><figcaption>леопард, сетка, гетры</figcaption></figure>
-    <figure><button type="button"><img src="dresscode/3.jpg" alt="Парни в малиновом пиджаке с цепью и в спортивном костюме" loading="lazy"></button><figcaption>малиновый пиджак</figcaption></figure>
-    <figure><button type="button"><img src="dresscode/4.jpg" alt="Парни в кожаных куртках, варёнке и спортивных штанах" loading="lazy"></button><figcaption>кожанка + варёнка</figcaption></figure>
-  </div>
-  <div class="spread-hint">Нажмите на фото, чтобы увеличить</div>
-</article>
-
-<article class="page inner reveal" id="gift">
-  <div class="runhead"><span>Эксклюзив</span><span>стр. 6</span></div>
-  <div class="rubric cyan">Только у нас</div>
-  <h2>Подарок <em>мечты</em></h2>
-  <p class="quote">«У меня есть мечта, поэтому идеально подойдёт <mark>финансовая поддержка</mark> с вашей стороны»</p>
-  <div class="sign">— Иришка</div>
-</article>
-
-<article class="page inner reveal" id="tip">
-  <div class="runhead"><span>Советы</span><span>стр. 7</span></div>
-  <div class="rubric">Совет эксперта</div>
-  <h2>Вместо <em>цветов</em></h2>
-  <div class="tip">
-    <div class="swap">💐 → 🍾</div>
-    <p>Цветы лучше заменить на <b>бутылочку чего-то алкогольного</b>. Бар пополнится, а цветы, к сожалению, завянут</p>
-  </div>
-</article>
-
-<footer class="page finale reveal">
-  <div class="big">Жду вас!</div>
-  <div class="imprint">Подписано в печать 19.12.26 · Тираж: только для своих</div>
-</footer>
+</section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Фото дресс-кода"><img alt=""></div>
 
 <script>
   // Minsk time, UTC+3
   const EVENT = new Date("2026-12-19T17:00:00+03:00");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function plural(n, forms) {
     const a = Math.abs(n) % 100, b = a % 10;
@@ -486,6 +721,459 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
+  /* ================= Кассетная дека: музыка синтезируется в браузере ================= */
+  const Tape = (() => {
+    let ctx, master, comp, pitch, wowGain, hissGain, noiseBuf;
+    let playing = false, track = 0, step = 0, nextTime = 0, timer = null, stopTimer = null;
+    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+
+    function init() {
+      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      comp = ctx.createDynamicsCompressor();
+      comp.connect(ctx.destination);
+      const tapeTone = ctx.createBiquadFilter();
+      tapeTone.type = "lowpass"; tapeTone.frequency.value = 6500; tapeTone.Q.value = 0.4;
+      tapeTone.connect(comp);
+      master = ctx.createGain(); master.gain.value = 0.0001;
+      master.connect(tapeTone);
+
+      // Сдвиг высоты тона для эффекта старта/остановки плёнки и «плавание» скорости
+      pitch = ctx.createConstantSource(); pitch.offset.value = 0; pitch.start();
+      const wow = ctx.createOscillator(); wow.frequency.value = 0.6;
+      wowGain = ctx.createGain(); wowGain.gain.value = 9;
+      wow.connect(wowGain); wow.start();
+
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+      const hiss = ctx.createBufferSource(); hiss.buffer = noiseBuf; hiss.loop = true;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5000;
+      hissGain = ctx.createGain(); hissGain.gain.value = 0;
+      hiss.connect(hp); hp.connect(hissGain); hissGain.connect(comp); hiss.start();
+    }
+
+    function tune(osc) {
+      pitch.connect(osc.detune);
+      wowGain.connect(osc.detune);
+      osc.onended = () => {
+        try { pitch.disconnect(osc.detune); wowGain.disconnect(osc.detune); } catch (e) {}
+      };
+    }
+
+    function voice(type, midi, t, dur, gain, o = {}) {
+      const { cutoff, detune = 0, attack = 0.005, release = 0.08 } = o;
+      const osc = ctx.createOscillator();
+      osc.type = type; osc.frequency.value = mtof(midi); osc.detune.value = detune;
+      tune(osc);
+      const g = ctx.createGain();
+      let node = osc;
+      if (cutoff) {
+        const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff;
+        osc.connect(f); node = f;
+      }
+      node.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gain, t + attack);
+      g.gain.linearRampToValueAtTime(gain * 0.6, t + Math.max(attack + 0.01, dur));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + release);
+      osc.start(t); osc.stop(t + dur + release + 0.05);
+    }
+
+    function noise(t, dur, type, freq, gain, q = 1, dest = master) {
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ctx.createGain();
+      src.connect(f); f.connect(g); g.connect(dest);
+      g.gain.setValueAtTime(gain, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
+      return { f, g };
+    }
+
+    function kick(t, gain = 0.9) {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.frequency.setValueAtTime(160, t);
+      osc.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(gain, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+      osc.connect(g); g.connect(master);
+      osc.start(t); osc.stop(t + 0.4);
+    }
+    const hat = (t, open, gain = 0.1) => noise(t, open ? 0.16 : 0.04, "highpass", 8000, gain);
+    function clap(t, gain = 0.45) {
+      noise(t, 0.05, "bandpass", 1500, gain * 0.7, 0.8);
+      noise(t + 0.012, 0.18, "bandpass", 1500, gain, 0.8);
+    }
+    function snare(t, gain = 0.35) {
+      noise(t, 0.16, "bandpass", 2200, gain, 0.7);
+      voice("triangle", 50, t, 0.05, gain * 0.6, { release: 0.06 });
+    }
+
+    function leadMap(bars) {
+      return bars.map(notes => {
+        const m = {};
+        for (const [s, midi, len] of notes) m[s] = [midi, len];
+        return m;
+      });
+    }
+
+    const tracks = [
+      {
+        title: "1. Танцуй до утра",
+        bpm: 132,
+        chords: [
+          { bass: 33, notes: [57, 60, 64] }, { bass: 29, notes: [57, 60, 65] },
+          { bass: 36, notes: [55, 60, 64] }, { bass: 31, notes: [55, 59, 62] }
+        ],
+        lead: leadMap([
+          [[0,76,2],[2,76,2],[4,74,2],[6,72,2],[8,74,3],[11,72,1],[12,69,4]],
+          [[0,69,2],[2,72,2],[4,77,2],[6,76,2],[8,74,4],[12,72,4]],
+          [[0,72,2],[2,72,2],[4,74,2],[6,76,2],[8,79,3],[11,76,1],[12,74,4]],
+          [[0,74,2],[2,76,2],[4,74,2],[6,71,2],[8,67,4],[12,71,2],[14,74,2]]
+        ]),
+        play(s, t, sd) {
+          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
+          if (b % 4 === 0) kick(t);
+          if (b === 4 || b === 12) clap(t);
+          if (b % 4 === 2) hat(t, true); else if (b % 2 === 1) hat(t, false, 0.06);
+          if (b % 2 === 0) voice("sawtooth", ch.bass + 12 * ((b / 2) % 2), t, sd * 1.6, 0.2, { cutoff: 700 });
+          if ([0, 3, 6, 10, 12].includes(b)) {
+            for (const n of ch.notes) {
+              voice("sawtooth", n, t, sd * 1.4, 0.04, { cutoff: 2600, detune: -12 });
+              voice("sawtooth", n, t, sd * 1.4, 0.04, { cutoff: 2600, detune: 12 });
+            }
+          }
+          const note = s >= 64 && this.lead[bar][b];
+          if (note) voice("square", note[0], t, note[1] * sd * 0.9, 0.06, { cutoff: 3200 });
+        }
+      },
+      {
+        title: "2. Розовые очки",
+        bpm: 118,
+        chords: [
+          { bass: 36, notes: [60, 64, 67] }, { bass: 43, notes: [59, 62, 67] },
+          { bass: 45, notes: [60, 64, 69] }, { bass: 41, notes: [60, 65, 69] }
+        ],
+        lead: leadMap([
+          [[0,76,3],[3,74,1],[4,72,4],[8,67,2],[10,72,2],[12,74,4]],
+          [[0,74,3],[3,72,1],[4,71,4],[8,67,6]],
+          [[0,72,3],[3,74,1],[4,76,4],[8,79,2],[10,76,2],[12,74,4]],
+          [[0,72,2],[2,74,2],[4,72,4],[8,69,4],[12,72,4]]
+        ]),
+        play(s, t, sd) {
+          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
+          if (b === 0 || b === 6 || b === 8) kick(t, 0.8);
+          if (b === 4 || b === 12) snare(t);
+          if (b % 2 === 0) hat(t, false, 0.07);
+          if (b % 4 === 0) voice("sawtooth", ch.bass - 12, t, sd * 3, 0.24, { cutoff: 500 });
+          const arp = [ch.notes[0], ch.notes[1], ch.notes[2], ch.notes[0] + 12][b % 4] + 12;
+          voice("square", arp, t, sd * 0.7, 0.03, { cutoff: 4000 });
+          const note = s >= 64 && this.lead[bar][b];
+          if (note) voice("triangle", note[0], t, note[1] * sd * 0.9, 0.16, { attack: 0.01 });
+        }
+      },
+      {
+        title: "3. Медляк у окна",
+        bpm: 76,
+        chords: [
+          { bass: 41, notes: [60, 65, 69] }, { bass: 43, notes: [59, 62, 67] },
+          { bass: 40, notes: [59, 64, 67] }, { bass: 45, notes: [60, 64, 69] }
+        ],
+        lead: leadMap([
+          [[0,77,4],[4,76,2],[6,74,2],[8,72,8]],
+          [[0,74,4],[4,72,2],[6,71,2],[8,67,8]],
+          [[0,71,4],[4,72,2],[6,74,2],[8,76,6],[14,74,2]],
+          [[0,72,8],[8,69,8]]
+        ]),
+        play(s, t, sd) {
+          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
+          if (b === 0 || b === 10) kick(t, 0.55);
+          if (b === 8) snare(t, 0.22);
+          if (b % 4 === 2) hat(t, false, 0.04);
+          if (b === 0) {
+            voice("sine", ch.bass - 12, t, sd * 14, 0.32, { attack: 0.02, release: 0.3 });
+            for (const n of ch.notes) {
+              voice("triangle", n, t, sd * 15, 0.045, { attack: 0.5, release: 0.6 });
+              voice("sawtooth", n, t, sd * 15, 0.015, { attack: 0.6, release: 0.6, cutoff: 1200, detune: 8 });
+            }
+          }
+          if (b % 2 === 0) voice("sine", ch.notes[[0, 1, 2, 1][(b / 2) % 4]] + 12, t, sd * 1.8, 0.06, { release: 0.3 });
+          const note = s >= 64 && this.lead[bar][b];
+          if (note) voice("sine", note[0], t, note[1] * sd * 0.95, 0.13, { attack: 0.03, release: 0.2 });
+        }
+      }
+    ];
+
+    function scheduler() {
+      const tr = tracks[track], sd = 60 / tr.bpm / 4;
+      while (nextTime < ctx.currentTime + 0.12) {
+        tr.play(step % 128, nextTime, sd);
+        nextTime += sd;
+        step++;
+      }
+    }
+
+    function play() {
+      init();
+      if (!ctx || playing) return;
+      clearTimeout(stopTimer);
+      playing = true;
+      const now = ctx.currentTime;
+      pitch.offset.cancelScheduledValues(now);
+      pitch.offset.setValueAtTime(-1200, now);
+      pitch.offset.linearRampToValueAtTime(0, now + 0.35);
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.linearRampToValueAtTime(0.8, now + 0.25);
+      hissGain.gain.setTargetAtTime(0.012, now, 0.1);
+      if (!timer) {
+        step = 0;
+        nextTime = now + 0.05;
+        timer = setInterval(scheduler, 25);
+      }
+      ui();
+    }
+
+    function pause() {
+      if (!playing) return;
+      playing = false;
+      const now = ctx.currentTime;
+      pitch.offset.cancelScheduledValues(now);
+      pitch.offset.setValueAtTime(pitch.offset.value, now);
+      pitch.offset.linearRampToValueAtTime(-2400, now + 0.6);
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+      hissGain.gain.setTargetAtTime(0, now, 0.1);
+      stopTimer = setTimeout(() => { clearInterval(timer); timer = null; }, 650);
+      ui();
+    }
+
+    function skip(dir) {
+      track = (track + dir + tracks.length) % tracks.length;
+      if (ctx && playing) {
+        step = 0;
+        nextTime = ctx.currentTime + 0.08;
+        noise(ctx.currentTime, 0.08, "bandpass", 3000, 0.15, 1, comp);
+      }
+      ui();
+    }
+
+    function paper() {
+      if (!ctx || ctx.state !== "running") return;
+      const t = ctx.currentTime;
+      const { f, g } = noise(t, 0.32, "bandpass", 700, 0.0001, 0.9, comp);
+      f.frequency.exponentialRampToValueAtTime(3200, t + 0.25);
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    }
+
+    const deck = document.getElementById("deck");
+    const playBtn = document.getElementById("tape-play");
+    function ui() {
+      deck.classList.toggle("playing", playing);
+      playBtn.classList.toggle("on", playing);
+      playBtn.textContent = playing ? "❚❚" : "▶";
+      playBtn.setAttribute("aria-label", playing ? "Пауза" : "Играть");
+      document.getElementById("track-title").textContent = tracks[track].title;
+    }
+
+    playBtn.addEventListener("click", () => (playing ? pause() : play()));
+    document.getElementById("tape-next").addEventListener("click", () => skip(1));
+    document.getElementById("tape-prev").addEventListener("click", () => skip(-1));
+    document.addEventListener("pointerdown", init, { once: true });
+
+    return { paper, init };
+  })();
+
+  /* ================= Листание страниц ================= */
+  const book = document.getElementById("book");
+  const leaves = [...book.querySelectorAll(".leaf")];
+  const N = leaves.length;
+  const DUR = reduceMotion ? 0 : 650;
+  let cur = 0, busy = false, interacted = false;
+
+  leaves.forEach((leaf, i) => {
+    const back = document.createElement("div");
+    back.className = "back";
+    back.textContent = "ИРИШКА · №45";
+    const lift = document.createElement("div"); lift.className = "shade-lift";
+    const cast = document.createElement("div"); cast.className = "shade-cast";
+    leaf.append(back, lift, cast);
+    leaf.style.zIndex = 100 - i;
+  });
+
+  function setLeaf(i, p, { animate = false, tilt = 0, dur = DUR } = {}) {
+    const leaf = leaves[i];
+    leaf.classList.remove("flipped");
+    const tr = animate && dur ? `${dur}ms cubic-bezier(.3,.6,.25,1)` : "0s";
+    leaf.style.transition = `transform ${tr}`;
+    leaf.style.transform = `rotateY(${-180 * p}deg) rotateZ(${tilt}deg)`;
+    const lift = leaf.querySelector(".shade-lift");
+    lift.style.transition = `opacity ${tr}`;
+    lift.style.opacity = Math.sin(p * Math.PI) * 0.6;
+    const next = leaves[i + 1];
+    if (next) {
+      const cast = next.querySelector(".shade-cast");
+      cast.style.transition = `opacity ${tr}`;
+      cast.style.opacity = p > 0 && p < 1 ? (1 - p) * 0.45 : 0;
+    }
+  }
+
+  function settle(i, p, dur = DUR) {
+    setTimeout(() => {
+      if (p === 1) leaves[i].classList.add("flipped");
+      leaves[i].style.zIndex = p === 1 ? i : 100 - i;
+    }, dur + 20);
+  }
+
+  function release(after) {
+    setTimeout(() => { busy = false; }, after + 30);
+  }
+
+  function next() {
+    if (busy || cur >= N - 1) return;
+    busy = true; interacted = true;
+    leaves[cur].style.zIndex = 300;
+    setLeaf(cur, 1, { animate: true });
+    settle(cur, 1);
+    Tape.paper();
+    cur++; update(); release(DUR);
+  }
+
+  function prev() {
+    if (busy || cur <= 0) return;
+    busy = true; interacted = true;
+    const i = cur - 1;
+    leaves[i].classList.remove("flipped");
+    leaves[i].style.zIndex = 300;
+    void leaves[i].offsetWidth;
+    setLeaf(i, 0, { animate: true });
+    settle(i, 0);
+    Tape.paper();
+    cur--; update(); release(DUR);
+  }
+
+  function goTo(target) {
+    if (busy || target === cur || target < 0 || target >= N) return;
+    busy = true; interacted = true;
+    const dur = reduceMotion ? 0 : 520, gap = reduceMotion ? 0 : 140;
+    const steps = [];
+    if (target > cur) for (let i = cur; i < target; i++) steps.push([i, 1]);
+    else for (let i = cur - 1; i >= target; i--) steps.push([i, 0]);
+    steps.forEach(([i, p], k) => {
+      setTimeout(() => {
+        leaves[i].classList.remove("flipped");
+        leaves[i].style.zIndex = 300 + k;
+        void leaves[i].offsetWidth;
+        setLeaf(i, p, { animate: true, dur });
+        settle(i, p, dur);
+        Tape.paper();
+      }, k * gap);
+    });
+    cur = target; update();
+    release((steps.length - 1) * gap + dur);
+  }
+
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const pageLabel = document.getElementById("page-label");
+  const swipeHint = document.getElementById("swipe-hint");
+  function update() {
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === N - 1;
+    pageLabel.textContent = cur === 0 ? "Обложка" : cur === N - 1 ? "Задняя обложка" : `стр. ${cur + 1} из ${N - 1}`;
+    if (interacted) swipeHint.style.opacity = 0;
+  }
+  prevBtn.addEventListener("click", prev);
+  nextBtn.addEventListener("click", next);
+  update();
+
+  book.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    goTo(+a.dataset.goto);
+  }));
+
+  addEventListener("keydown", e => {
+    if (lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") prev();
+  });
+
+  // Перетаскивание страницы пальцем или мышью
+  let drag = null, suppressClick = false;
+  book.addEventListener("pointerdown", e => {
+    if (busy || e.button > 0) return;
+    const r = book.getBoundingClientRect();
+    drag = { x0: e.clientX, y0: e.clientY, t0: performance.now(), w: r.width, yRel: (e.clientY - r.top) / r.height, id: e.pointerId, active: false };
+  });
+  book.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.active) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) {
+        if (Math.abs(dy) > 14) drag = null;
+        return;
+      }
+      if (dx < 0 && cur < N - 1) drag.dir = 1, drag.i = cur;
+      else if (dx > 0 && cur > 0) drag.dir = -1, drag.i = cur - 1;
+      else { drag = null; return; }
+      drag.active = true;
+      interacted = true;
+      book.setPointerCapture(e.pointerId);
+      book.classList.add("dragging");
+      leaves[drag.i].classList.remove("flipped");
+      leaves[drag.i].style.zIndex = 300;
+    }
+    const p = drag.dir === 1 ? Math.min(1, Math.max(0, -dx / drag.w)) : Math.min(1, Math.max(0, 1 - dx / drag.w));
+    drag.p = p;
+    drag.dx = dx;
+    const tilt = (drag.yRel - 0.5) * -10 * Math.sin(p * Math.PI);
+    setLeaf(drag.i, p, { tilt });
+  });
+  function endDrag(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.active) return;
+    book.classList.remove("dragging");
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 50);
+    const v = d.dx / (performance.now() - d.t0);
+    let flipped;
+    if (cancelled) flipped = d.dir === -1;
+    else if (d.dir === 1) flipped = d.p > 0.3 || v < -0.5;
+    else flipped = !(d.p < 0.7 || v > 0.5);
+    const target = flipped ? 1 : 0;
+    busy = true;
+    setLeaf(d.i, target, { animate: true });
+    settle(d.i, target);
+    if ((d.dir === 1 && flipped) || (d.dir === -1 && !flipped)) { Tape.paper(); cur += d.dir; }
+    update(); release(DUR);
+  }
+  book.addEventListener("pointerup", e => endDrag(e, false));
+  book.addEventListener("pointercancel", e => endDrag(e, true));
+  book.addEventListener("click", e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  // Подсказка: уголок обложки приподнимается, пока гость не начал листать
+  if (!reduceMotion) {
+    const peek = () => {
+      if (interacted || busy || cur !== 0) return;
+      setLeaf(0, 0.12, { animate: true, dur: 450, tilt: -3 });
+      setTimeout(() => { if (!interacted && cur === 0 && !drag) setLeaf(0, 0, { animate: true, dur: 450 }); }, 500);
+    };
+    setTimeout(peek, 1600);
+    setTimeout(peek, 5000);
+  }
+
+  /* ================= Фото дресс-кода ================= */
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = lightbox.querySelector("img");
   document.querySelectorAll(".spread button").forEach(btn => {
@@ -498,11 +1186,6 @@
   });
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
-
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
