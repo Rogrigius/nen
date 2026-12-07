@@ -330,6 +330,7 @@
   .quote mark { background: var(--yellow); padding: 0 3px; }
   .sign { font-family: "Caveat", cursive; font-size: 28px; color: var(--pink); text-align: right; }
 
+  .rule { border-top: 3px double var(--ink); margin: 22px 0 20px; }
   .tip { background: var(--yellow); padding: 18px 16px 16px; margin-top: 6px; border: 2px solid var(--ink); }
   .tip .swap { font-size: 30px; margin-bottom: 6px; }
   .tip p { font-size: 17px; line-height: 1.5; }
@@ -352,7 +353,7 @@
   .finale .barcode { position: static !important; }
 
   /* ---------- Навигация ---------- */
-  .nav, .deck { position: relative; z-index: 400; }
+  .nav { position: relative; z-index: 400; }
   .nav {
     width: var(--w);
     display: flex;
@@ -381,126 +382,6 @@
   .nav .label { text-align: center; }
   .nav .label small { display: block; font-size: 10px; opacity: .6; letter-spacing: 1px; transition: opacity .4s; }
 
-  /* ---------- Кассетная дека ---------- */
-  .deck {
-    width: var(--w);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #4a4a4f, #232326);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.45);
-    color: #fff;
-  }
-  .cassette {
-    position: relative;
-    flex: none;
-    width: 112px;
-    height: 70px;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #2a2a2e, #141416);
-    border: 2px solid #55555b;
-  }
-  .cassette .label {
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    top: 5px;
-    height: 44px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #fff 0 34%, var(--pink) 34% 66%, var(--yellow) 66%);
-  }
-  .cassette .label span {
-    position: absolute;
-    left: 14px;
-    right: 4px;
-    top: 0;
-    font-family: "Caveat", cursive;
-    font-size: 12px;
-    line-height: 15px;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .cassette .label i {
-    position: absolute;
-    left: 3px;
-    top: 0;
-    font-style: normal;
-    font-family: "Oswald", sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    line-height: 15px;
-    color: var(--pink);
-  }
-  .cassette .window {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    top: 19px;
-    height: 24px;
-    border-radius: 12px;
-    background: #2d2a2a;
-    border: 2px solid #111;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 3px;
-    overflow: hidden;
-  }
-  .cassette .window::before {
-    content: "";
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 50%;
-    height: 9px;
-    transform: translateY(-50%);
-    background: #4a2a1a;
-    border-radius: 4px;
-  }
-  .reel {
-    position: relative;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #111 0 3px, transparent 3.5px), repeating-conic-gradient(#eee 0 30deg, #777 30deg 60deg);
-    animation: spin 1.4s linear infinite;
-    animation-play-state: paused;
-  }
-  @keyframes spin { to { transform: rotate(-360deg); } }
-  .deck.playing .reel { animation-play-state: running; }
-  .cassette .bottom {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 0;
-    height: 14px;
-    background: #3a3a40;
-    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
-  }
-  .deck-info { flex: 1; min-width: 0; }
-  .deck-info .side { font-family: "Oswald", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: .65; display: flex; align-items: center; gap: 6px; }
-  .led { width: 7px; height: 7px; border-radius: 50%; background: #551; box-shadow: none; transition: background .2s, box-shadow .2s; }
-  .deck.playing .led { background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; }
-  .deck-info .track { font-family: "Oswald", sans-serif; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 6px; }
-  .keys { display: flex; gap: 6px; }
-  .key {
-    flex: 1;
-    height: 32px;
-    font-size: 14px;
-    color: #222;
-    background: linear-gradient(180deg, #f2f2f2, #a8a8ad);
-    border: 1px solid #444;
-    border-radius: 4px;
-    box-shadow: 0 3px 0 #3a3a3e;
-    cursor: pointer;
-    transition: transform .06s, box-shadow .06s;
-  }
-  .key:active, .key.on { transform: translateY(2px); box-shadow: 0 1px 0 #3a3a3e; }
-  .key.on { background: linear-gradient(180deg, #ffd0e6, #ff7fbd); }
-
   .lightbox {
     position: fixed;
     inset: 0;
@@ -515,14 +396,6 @@
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 100%; border: 8px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
-  @media (max-height: 640px) {
-    .cassette { width: 92px; height: 58px; }
-    .cassette .label { height: 36px; }
-    .cassette .window { top: 16px; height: 20px; left: 16px; right: 16px; }
-    .reel { width: 14px; height: 14px; }
-    .cassette .bottom { height: 10px; }
-    .key { height: 28px; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .book, .burst { animation: none; }
   }
@@ -557,12 +430,11 @@
         <h3>В номере</h3>
         <a href="#when" data-goto="2"><span>3</span><div><b>Когда и где.</b> Дата, время и адрес вечеринки</div></a>
         <a href="#dress" data-goto="3"><span>4</span><div><b>Мода.</b> Дресс-код: стиль 90-х</div></a>
-        <a href="#gift" data-goto="4"><span>5</span><div><b>Эксклюзив.</b> Подарок мечты</div></a>
-        <a href="#tip" data-goto="5"><span>6</span><div><b>Совет эксперта.</b> Что принести вместо цветов</div></a>
+        <a href="#gift" data-goto="4"><span>5</span><div><b>Эксклюзив.</b> Подарок мечты и совет эксперта: что принести вместо цветов</div></a>
       </div>
       <div class="editor">
         <div class="stamp">Только<br>для<br>своих</div>
-        <p>Листайте страницы пальцем, как настоящий журнал, а для настроения включите кассету внизу.</p>
+        <p>Листайте страницы пальцем, как настоящий журнал.</p>
       </div>
     </div>
   </section>
@@ -611,19 +483,14 @@
     </div>
   </section>
 
-  <section class="leaf" id="gift" aria-label="Подарок">
+  <section class="leaf" id="gift" aria-label="Подарок и вместо цветов">
     <div class="front inner">
-      <div class="runhead"><span>Эксклюзив</span><span>стр. 5</span></div>
+      <div class="runhead"><span>Эксклюзив · Советы</span><span>стр. 5</span></div>
       <div class="rubric cyan">Только у нас</div>
       <h2>Подарок <em>мечты</em></h2>
       <p class="quote">«У меня есть мечта, поэтому идеально подойдёт <mark>финансовая поддержка</mark> с вашей стороны»</p>
       <div class="sign">— Иришка</div>
-    </div>
-  </section>
-
-  <section class="leaf" id="tip" aria-label="Вместо цветов">
-    <div class="front inner">
-      <div class="runhead"><span>Советы</span><span>стр. 6</span></div>
+      <div class="rule"></div>
       <div class="rubric">Совет эксперта</div>
       <h2>Вместо <em>цветов</em></h2>
       <div class="tip">
@@ -651,22 +518,6 @@
   <button type="button" id="next" aria-label="Следующая страница">›</button>
 </nav>
 
-<section class="deck" id="deck" aria-label="Кассетный плеер">
-  <div class="cassette" aria-hidden="true">
-    <div class="label"><i>A</i><span>Микс для Иришки '26</span></div>
-    <div class="window"><div class="reel"></div><div class="reel"></div></div>
-    <div class="bottom"></div>
-  </div>
-  <div class="deck-info">
-    <div class="side"><span class="led"></span><span>Сторона А</span></div>
-    <div class="track" id="track-title">1. Танцуй до утра</div>
-    <div class="keys">
-      <button class="key" type="button" id="tape-prev" aria-label="Предыдущий трек">⏮</button>
-      <button class="key" type="button" id="tape-play" aria-label="Играть">▶</button>
-      <button class="key" type="button" id="tape-next" aria-label="Следующий трек">⏭</button>
-    </div>
-  </div>
-</section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Фото дресс-кода"><img alt=""></div>
 
@@ -727,277 +578,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  /* ================= Кассетная дека: музыка синтезируется в браузере ================= */
-  const Tape = (() => {
-    let ctx, master, comp, pitch, wowGain, hissGain, noiseBuf;
-    let playing = false, track = 0, step = 0, nextTime = 0, timer = null, stopTimer = null;
-    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-
-    function init() {
-      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      comp = ctx.createDynamicsCompressor();
-      comp.connect(ctx.destination);
-      const tapeTone = ctx.createBiquadFilter();
-      tapeTone.type = "lowpass"; tapeTone.frequency.value = 6500; tapeTone.Q.value = 0.4;
-      tapeTone.connect(comp);
-      master = ctx.createGain(); master.gain.value = 0.0001;
-      master.connect(tapeTone);
-
-      // Сдвиг высоты тона для эффекта старта/остановки плёнки и «плавание» скорости
-      pitch = ctx.createConstantSource(); pitch.offset.value = 0; pitch.start();
-      const wow = ctx.createOscillator(); wow.frequency.value = 0.6;
-      wowGain = ctx.createGain(); wowGain.gain.value = 9;
-      wow.connect(wowGain); wow.start();
-
-      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-      const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-
-      const hiss = ctx.createBufferSource(); hiss.buffer = noiseBuf; hiss.loop = true;
-      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5000;
-      hissGain = ctx.createGain(); hissGain.gain.value = 0;
-      hiss.connect(hp); hp.connect(hissGain); hissGain.connect(comp); hiss.start();
-    }
-
-    function tune(osc) {
-      pitch.connect(osc.detune);
-      wowGain.connect(osc.detune);
-      osc.onended = () => {
-        try { pitch.disconnect(osc.detune); wowGain.disconnect(osc.detune); } catch (e) {}
-      };
-    }
-
-    function voice(type, midi, t, dur, gain, o = {}) {
-      const { cutoff, detune = 0, attack = 0.005, release = 0.08 } = o;
-      const osc = ctx.createOscillator();
-      osc.type = type; osc.frequency.value = mtof(midi); osc.detune.value = detune;
-      tune(osc);
-      const g = ctx.createGain();
-      let node = osc;
-      if (cutoff) {
-        const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff;
-        osc.connect(f); node = f;
-      }
-      node.connect(g); g.connect(master);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(gain, t + attack);
-      g.gain.linearRampToValueAtTime(gain * 0.6, t + Math.max(attack + 0.01, dur));
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + release);
-      osc.start(t); osc.stop(t + dur + release + 0.05);
-    }
-
-    function noise(t, dur, type, freq, gain, q = 1, dest = master) {
-      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
-      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
-      const g = ctx.createGain();
-      src.connect(f); f.connect(g); g.connect(dest);
-      g.gain.setValueAtTime(gain, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
-      return { f, g };
-    }
-
-    function kick(t, gain = 0.9) {
-      const osc = ctx.createOscillator(), g = ctx.createGain();
-      osc.frequency.setValueAtTime(160, t);
-      osc.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-      g.gain.setValueAtTime(gain, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-      osc.connect(g); g.connect(master);
-      osc.start(t); osc.stop(t + 0.4);
-    }
-    const hat = (t, open, gain = 0.1) => noise(t, open ? 0.16 : 0.04, "highpass", 8000, gain);
-    function clap(t, gain = 0.45) {
-      noise(t, 0.05, "bandpass", 1500, gain * 0.7, 0.8);
-      noise(t + 0.012, 0.18, "bandpass", 1500, gain, 0.8);
-    }
-    function snare(t, gain = 0.35) {
-      noise(t, 0.16, "bandpass", 2200, gain, 0.7);
-      voice("triangle", 50, t, 0.05, gain * 0.6, { release: 0.06 });
-    }
-
-    function leadMap(bars) {
-      return bars.map(notes => {
-        const m = {};
-        for (const [s, midi, len] of notes) m[s] = [midi, len];
-        return m;
-      });
-    }
-
-    const tracks = [
-      {
-        title: "1. Танцуй до утра",
-        bpm: 132,
-        chords: [
-          { bass: 33, notes: [57, 60, 64] }, { bass: 29, notes: [57, 60, 65] },
-          { bass: 36, notes: [55, 60, 64] }, { bass: 31, notes: [55, 59, 62] }
-        ],
-        lead: leadMap([
-          [[0,76,2],[2,76,2],[4,74,2],[6,72,2],[8,74,3],[11,72,1],[12,69,4]],
-          [[0,69,2],[2,72,2],[4,77,2],[6,76,2],[8,74,4],[12,72,4]],
-          [[0,72,2],[2,72,2],[4,74,2],[6,76,2],[8,79,3],[11,76,1],[12,74,4]],
-          [[0,74,2],[2,76,2],[4,74,2],[6,71,2],[8,67,4],[12,71,2],[14,74,2]]
-        ]),
-        play(s, t, sd) {
-          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
-          if (b % 4 === 0) kick(t);
-          if (b === 4 || b === 12) clap(t);
-          if (b % 4 === 2) hat(t, true); else if (b % 2 === 1) hat(t, false, 0.06);
-          if (b % 2 === 0) voice("sawtooth", ch.bass + 12 * ((b / 2) % 2), t, sd * 1.6, 0.2, { cutoff: 700 });
-          if ([0, 3, 6, 10, 12].includes(b)) {
-            for (const n of ch.notes) {
-              voice("sawtooth", n, t, sd * 1.4, 0.04, { cutoff: 2600, detune: -12 });
-              voice("sawtooth", n, t, sd * 1.4, 0.04, { cutoff: 2600, detune: 12 });
-            }
-          }
-          const note = s >= 64 && this.lead[bar][b];
-          if (note) voice("square", note[0], t, note[1] * sd * 0.9, 0.06, { cutoff: 3200 });
-        }
-      },
-      {
-        title: "2. Розовые очки",
-        bpm: 118,
-        chords: [
-          { bass: 36, notes: [60, 64, 67] }, { bass: 43, notes: [59, 62, 67] },
-          { bass: 45, notes: [60, 64, 69] }, { bass: 41, notes: [60, 65, 69] }
-        ],
-        lead: leadMap([
-          [[0,76,3],[3,74,1],[4,72,4],[8,67,2],[10,72,2],[12,74,4]],
-          [[0,74,3],[3,72,1],[4,71,4],[8,67,6]],
-          [[0,72,3],[3,74,1],[4,76,4],[8,79,2],[10,76,2],[12,74,4]],
-          [[0,72,2],[2,74,2],[4,72,4],[8,69,4],[12,72,4]]
-        ]),
-        play(s, t, sd) {
-          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
-          if (b === 0 || b === 6 || b === 8) kick(t, 0.8);
-          if (b === 4 || b === 12) snare(t);
-          if (b % 2 === 0) hat(t, false, 0.07);
-          if (b % 4 === 0) voice("sawtooth", ch.bass - 12, t, sd * 3, 0.24, { cutoff: 500 });
-          const arp = [ch.notes[0], ch.notes[1], ch.notes[2], ch.notes[0] + 12][b % 4] + 12;
-          voice("square", arp, t, sd * 0.7, 0.03, { cutoff: 4000 });
-          const note = s >= 64 && this.lead[bar][b];
-          if (note) voice("triangle", note[0], t, note[1] * sd * 0.9, 0.16, { attack: 0.01 });
-        }
-      },
-      {
-        title: "3. Медляк у окна",
-        bpm: 76,
-        chords: [
-          { bass: 41, notes: [60, 65, 69] }, { bass: 43, notes: [59, 62, 67] },
-          { bass: 40, notes: [59, 64, 67] }, { bass: 45, notes: [60, 64, 69] }
-        ],
-        lead: leadMap([
-          [[0,77,4],[4,76,2],[6,74,2],[8,72,8]],
-          [[0,74,4],[4,72,2],[6,71,2],[8,67,8]],
-          [[0,71,4],[4,72,2],[6,74,2],[8,76,6],[14,74,2]],
-          [[0,72,8],[8,69,8]]
-        ]),
-        play(s, t, sd) {
-          const bar = Math.floor(s / 16) % 4, b = s % 16, ch = this.chords[bar];
-          if (b === 0 || b === 10) kick(t, 0.55);
-          if (b === 8) snare(t, 0.22);
-          if (b % 4 === 2) hat(t, false, 0.04);
-          if (b === 0) {
-            voice("sine", ch.bass - 12, t, sd * 14, 0.32, { attack: 0.02, release: 0.3 });
-            for (const n of ch.notes) {
-              voice("triangle", n, t, sd * 15, 0.045, { attack: 0.5, release: 0.6 });
-              voice("sawtooth", n, t, sd * 15, 0.015, { attack: 0.6, release: 0.6, cutoff: 1200, detune: 8 });
-            }
-          }
-          if (b % 2 === 0) voice("sine", ch.notes[[0, 1, 2, 1][(b / 2) % 4]] + 12, t, sd * 1.8, 0.06, { release: 0.3 });
-          const note = s >= 64 && this.lead[bar][b];
-          if (note) voice("sine", note[0], t, note[1] * sd * 0.95, 0.13, { attack: 0.03, release: 0.2 });
-        }
-      }
-    ];
-
-    function scheduler() {
-      const tr = tracks[track], sd = 60 / tr.bpm / 4;
-      while (nextTime < ctx.currentTime + 0.12) {
-        tr.play(step % 128, nextTime, sd);
-        nextTime += sd;
-        step++;
-      }
-    }
-
-    function play() {
-      init();
-      if (!ctx || playing) return;
-      clearTimeout(stopTimer);
-      playing = true;
-      const now = ctx.currentTime;
-      pitch.offset.cancelScheduledValues(now);
-      pitch.offset.setValueAtTime(-1200, now);
-      pitch.offset.linearRampToValueAtTime(0, now + 0.35);
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.linearRampToValueAtTime(0.8, now + 0.25);
-      hissGain.gain.setTargetAtTime(0.012, now, 0.1);
-      if (!timer) {
-        step = 0;
-        nextTime = now + 0.05;
-        timer = setInterval(scheduler, 25);
-      }
-      ui();
-    }
-
-    function pause() {
-      if (!playing) return;
-      playing = false;
-      const now = ctx.currentTime;
-      pitch.offset.cancelScheduledValues(now);
-      pitch.offset.setValueAtTime(pitch.offset.value, now);
-      pitch.offset.linearRampToValueAtTime(-2400, now + 0.6);
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(0.0001, now + 0.6);
-      hissGain.gain.setTargetAtTime(0, now, 0.1);
-      stopTimer = setTimeout(() => { clearInterval(timer); timer = null; }, 650);
-      ui();
-    }
-
-    function skip(dir) {
-      track = (track + dir + tracks.length) % tracks.length;
-      if (ctx && playing) {
-        step = 0;
-        nextTime = ctx.currentTime + 0.08;
-        noise(ctx.currentTime, 0.08, "bandpass", 3000, 0.15, 1, comp);
-      }
-      ui();
-    }
-
-    function paper() {
-      if (!ctx || ctx.state !== "running") return;
-      const t = ctx.currentTime;
-      const { f, g } = noise(t, 0.32, "bandpass", 700, 0.0001, 0.9, comp);
-      f.frequency.exponentialRampToValueAtTime(3200, t + 0.25);
-      g.gain.cancelScheduledValues(t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.18, t + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-    }
-
-    const deck = document.getElementById("deck");
-    const playBtn = document.getElementById("tape-play");
-    function ui() {
-      deck.classList.toggle("playing", playing);
-      playBtn.classList.toggle("on", playing);
-      playBtn.textContent = playing ? "❚❚" : "▶";
-      playBtn.setAttribute("aria-label", playing ? "Пауза" : "Играть");
-      document.getElementById("track-title").textContent = tracks[track].title;
-    }
-
-    playBtn.addEventListener("click", () => (playing ? pause() : play()));
-    document.getElementById("tape-next").addEventListener("click", () => skip(1));
-    document.getElementById("tape-prev").addEventListener("click", () => skip(-1));
-    document.addEventListener("pointerdown", init, { once: true });
-
-    return { paper, init };
-  })();
-
   /* ================= Листание страниц ================= */
   const book = document.getElementById("book");
   const leaves = [...book.querySelectorAll(".leaf")];
@@ -1050,7 +630,6 @@
     leaves[cur].style.zIndex = 300;
     setLeaf(cur, 1, { animate: true });
     settle(cur, 1);
-    Tape.paper();
     cur++; update(); release(DUR);
   }
 
@@ -1063,7 +642,6 @@
     void leaves[i].offsetWidth;
     setLeaf(i, 0, { animate: true });
     settle(i, 0);
-    Tape.paper();
     cur--; update(); release(DUR);
   }
 
@@ -1081,7 +659,6 @@
         void leaves[i].offsetWidth;
         setLeaf(i, p, { animate: true, dur });
         settle(i, p, dur);
-        Tape.paper();
       }, k * gap);
     });
     cur = target; update();
@@ -1160,7 +737,7 @@
     busy = true;
     setLeaf(d.i, target, { animate: true });
     settle(d.i, target);
-    if ((d.dir === 1 && flipped) || (d.dir === -1 && !flipped)) { Tape.paper(); cur += d.dir; }
+    if ((d.dir === 1 && flipped) || (d.dir === -1 && !flipped)) cur += d.dir;
     update(); release(DUR);
   }
   book.addEventListener("pointerup", e => endDrag(e, false));
