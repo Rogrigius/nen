@@ -701,7 +701,7 @@
     const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 
     function init() {
-      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+      if (ctx) { if (ctx.state !== "running") ctx.resume(); return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
@@ -890,9 +890,43 @@
       }
     }
 
+    // iOS mutes Web Audio while the ring/silent switch is on; a looping silent media element
+    // (or audioSession "playback") moves the page into the media audio category, which ignores the switch.
+    let silentEl = null;
+    function silentWav() {
+      const rate = 8000, n = rate / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+      const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVE"); str(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+      str(36, "data"); v.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+      return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    }
+    function unlock() {
+      let session = false;
+      try { if (navigator.audioSession) { navigator.audioSession.type = "playback"; session = true; } } catch (e) {}
+      const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (!session && iOS) {
+        if (!silentEl) {
+          silentEl = new Audio(silentWav());
+          silentEl.loop = true;
+          silentEl.setAttribute("playsinline", "");
+        }
+        const pr = silentEl.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+      if (ctx.state !== "running") ctx.resume();
+      const src = ctx.createBufferSource();
+      src.buffer = ctx.createBuffer(1, 1, 22050);
+      src.connect(ctx.destination);
+      src.start(0);
+    }
+
     function play() {
       init();
       if (!ctx || playing) return;
+      unlock();
       clearTimeout(stopTimer);
       playing = true;
       const now = ctx.currentTime;
@@ -914,6 +948,7 @@
     function pause() {
       if (!playing) return;
       playing = false;
+      if (silentEl) silentEl.pause();
       const now = ctx.currentTime;
       pitch.offset.cancelScheduledValues(now);
       pitch.offset.setValueAtTime(pitch.offset.value, now);
@@ -962,8 +997,6 @@
 
     playBtn.addEventListener("click", () => (playing ? pause() : play()));
     skipBtn.addEventListener("click", () => skip(1));
-    document.addEventListener("pointerdown", init, { once: true });
-
     return { paper, init };
   })();
 
