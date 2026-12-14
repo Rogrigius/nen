@@ -278,6 +278,84 @@
   .sheet-actions { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-top: 6px; }
   .sheet-actions .right { display: flex; gap: 8px; margin-left: auto; }
 
+  /* ---------- Напоминания ---------- */
+  .reminders { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 8px 0 10px; }
+  .reminders .nothing { padding: 2px 0 4px; }
+  .rem {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 12px;
+    border-radius: 14px;
+    background: rgba(255, 210, 122, .07);
+    border: 1px solid rgba(255, 226, 168, .2);
+  }
+  .rem .open { display: contents; background: none; border: none; text-align: left; }
+  .rem .bell-ico { width: 18px; height: 18px; color: var(--gold); }
+  .rem .txt { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+  .rem .txt small { display: block; color: var(--muted); font-size: 15px; font-style: italic; margin-top: 2px; }
+  .rem .cal { font-size: 14px; padding: 5px 10px; white-space: nowrap; }
+  .field.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .field.two label { display: block; min-width: 0; }
+  .field.two input { padding-left: 6px; padding-right: 4px; font-size: 18px; }
+  .field.two .label { display: block; margin-bottom: 8px; }
+  .field.two input { margin-top: 0; }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .check i {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .05);
+    display: grid;
+    place-items: center;
+  }
+  .check.on { color: var(--text); }
+  .check.on i { background: rgba(255, 210, 122, .25); border-color: var(--gold); }
+  .check.on i::after { content: "✓"; color: var(--gold); font-size: 15px; font-style: normal; }
+  .dot.remind { background: none; border: 1.5px solid var(--gold); width: 7px; height: 7px; box-shadow: 0 0 6px rgba(255, 210, 122, .7); }
+
+  .alarm-wrap { align-items: center; padding: 20px; }
+  .alarm {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    padding: 26px 22px 22px;
+    border-radius: 24px;
+    background: linear-gradient(170deg, rgba(48, 40, 98, .97), rgba(18, 20, 52, .98));
+    border: 1px solid rgba(255, 226, 168, .45);
+    box-shadow: 0 0 60px rgba(255, 210, 122, .18), 0 24px 60px rgba(0, 0, 0, .5);
+    transform: scale(.94);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .alarm-wrap.on .alarm { transform: none; }
+  .alarm .bell {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px;
+    background: var(--gold);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 0 8px rgba(255, 210, 122, .8));
+    animation: ring 1.2s ease-in-out 2;
+  }
+  @keyframes ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+  .alarm-text { font-size: 24px; line-height: 1.35; margin: 10px 0 20px; overflow-wrap: anywhere; }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -331,6 +409,9 @@
     <div id="care"></div>
     <ul class="entries" id="entries"></ul>
     <div class="add-row"><button class="soft-btn gold" id="add" type="button">+ Добавить запись</button></div>
+    <span class="label">Напоминания</span>
+    <ul class="reminders" id="reminders"></ul>
+    <div class="add-row"><button class="soft-btn" id="add-reminder" type="button">+ Напоминание</button></div>
     <span class="label">Заметка дня</span>
     <textarea id="day-note" placeholder="Как прошёл день, что чувствовала, что запомнилось…" style="margin-top:8px"></textarea>
     <div class="saved" id="note-saved"></div>
@@ -377,7 +458,7 @@
     </div>
     <div class="field">
       <span class="label">Во сколько</span>
-      <input class="time-input" id="f-time" type="time" style="margin-top:2px">
+      <input class="time-input" id="f-time" type="time" step="60" style="margin-top:2px">
     </div>
     <div class="field">
       <span class="label">Заметка</span>
@@ -391,6 +472,43 @@
       </div>
     </div>
   </form>
+</div>
+
+<div class="sheet-wrap" id="rsheet-wrap" role="dialog" aria-modal="true" aria-labelledby="rsheet-title">
+  <form class="sheet" id="rsheet">
+    <h3 id="rsheet-title">Напоминание</h3>
+    <div class="field">
+      <span class="label">О чём напомнить</span>
+      <textarea id="r-text" placeholder="Например: выпить воды, позвонить маме, лечь спать пораньше" style="min-height:70px;margin-top:2px" required></textarea>
+    </div>
+    <div class="field two">
+      <label><span class="label">Дата</span><input class="time-input" id="r-date" type="date" required></label>
+      <label><span class="label">Время</span><input class="time-input" id="r-time" type="time" step="60" required></label>
+    </div>
+    <div class="field">
+      <span class="label">Повторять</span>
+      <div class="chips" id="r-repeat"></div>
+    </div>
+    <div class="field">
+      <button type="button" class="check on" id="r-cal" aria-pressed="true"><i></i>Добавить в календарь телефона, чтобы пришло уведомление</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="soft-btn danger" id="r-delete" type="button" hidden>Удалить</button>
+      <div class="right">
+        <button class="soft-btn" id="r-cancel" type="button">Отмена</button>
+        <button class="soft-btn gold" type="submit">Сохранить</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="sheet-wrap alarm-wrap" id="alarm-wrap" role="alertdialog" aria-modal="true" aria-labelledby="alarm-text">
+  <div class="alarm">
+    <div class="bell" aria-hidden="true"></div>
+    <div class="label" id="alarm-when">Напоминание</div>
+    <div class="alarm-text" id="alarm-text"></div>
+    <button class="soft-btn gold" id="alarm-ok" type="button">Хорошо</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -449,7 +567,8 @@
      удалённое помечается deleted, чтобы при слиянии копий оно не воскресало. */
   const KEY = "kristina-diary-v1";
   const BACKUP_KEY = "kristina-diary-last-backup";
-  let db = { version: 1, entries: [], notes: {}, updated: 0 };
+  let db = { version: 1, entries: [], notes: {}, reminders: [], updated: 0 };
+  const REPEATS = { none: "один раз", daily: "каждый день", weekly: "каждую неделю" };
 
   function idbOpen() {
     return new Promise((res, rej) => {
@@ -484,13 +603,19 @@
   }
 
   function merge(a, b) {
-    const out = { version: 1, entries: [], notes: {}, updated: Math.max(a.updated || 0, b.updated || 0) };
+    const out = { version: 1, entries: [], notes: {}, reminders: [], updated: Math.max(a.updated || 0, b.updated || 0) };
     const map = new Map();
     for (const e of [...(a.entries || []), ...(b.entries || [])]) {
       const cur = map.get(e.id);
       if (!cur || (e.updated || 0) > (cur.updated || 0)) map.set(e.id, e);
     }
     out.entries = [...map.values()];
+    const rem = new Map();
+    for (const r of [...(a.reminders || []), ...(b.reminders || [])]) {
+      const cur = rem.get(r.id);
+      if (!cur || (r.updated || 0) > (cur.updated || 0)) rem.set(r.id, r);
+    }
+    out.reminders = [...rem.values()];
     for (const src of [a.notes || {}, b.notes || {}]) {
       for (const [date, n] of Object.entries(src)) {
         if (!out.notes[date] || (n.updated || 0) > (out.notes[date].updated || 0)) out.notes[date] = n;
@@ -513,7 +638,15 @@
     for (const [d, n] of Object.entries(x.notes)) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d) && n) notes[d] = { text: String(n.text || ""), updated: Number(n.updated) || 0 };
     }
-    return { version: 1, entries, notes, updated: Number(x.updated) || 0 };
+    const reminders = (Array.isArray(x.reminders) ? x.reminders : [])
+      .filter(r => r && typeof r.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^\d{2}:\d{2}$/.test(r.time))
+      .map(r => ({
+        id: r.id, date: r.date, time: r.time, text: String(r.text || ""),
+        repeat: REPEATS[r.repeat] ? r.repeat : "none",
+        created: Number(r.created) || 0, updated: Number(r.updated) || 0,
+        ...(r.deleted ? { deleted: true } : {})
+      }));
+    return { version: 1, entries, notes, reminders, updated: Number(x.updated) || 0 };
   }
 
   async function load() {
@@ -569,6 +702,7 @@
       const n = document.createElement("span"); n.className = "n"; n.textContent = d; b.appendChild(n);
       const dots = document.createElement("span"); dots.className = "dots";
       for (const c of CAT_KEYS) if (list.some(e => e.cat === c)) { const s = document.createElement("i"); s.className = "dot " + c; dots.appendChild(s); }
+      if (liveReminders().some(r => r.date === k)) { const s = document.createElement("i"); s.className = "dot remind"; dots.appendChild(s); }
       if (db.notes[k] && db.notes[k].text.trim()) { const s = document.createElement("i"); s.className = "dot note"; s.textContent = "♥"; dots.appendChild(s); }
       b.appendChild(dots);
       const names = CAT_KEYS.filter(c => list.some(e => e.cat === c)).map(c => CATS[c].name).join(", ");
@@ -587,7 +721,7 @@
     s.append(CATS[c].name);
     legend.appendChild(s);
   }
-  legend.insertAdjacentHTML("beforeend", '<span><i class="dot note">♥</i>заметка</span>');
+  legend.insertAdjacentHTML("beforeend", '<span><i class="dot remind"></i>напоминание</span><span><i class="dot note">♥</i>заметка</span>');
 
   /* ---------- День ---------- */
   function describe(e) {
@@ -623,6 +757,7 @@
       b.addEventListener("click", () => openSheet(e));
       li.appendChild(b); ul.appendChild(li);
     }
+    renderReminders();
     const note = document.getElementById("day-note");
     if (document.activeElement !== note) note.value = (db.notes[selected] && db.notes[selected].text) || "";
   }
@@ -836,6 +971,170 @@
     toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
   }
 
+  /* ---------- Напоминания ---------- */
+  const liveReminders = () => (db.reminders || []).filter(r => !r.deleted);
+  function occursOn(r, k) {
+    if (k < r.date) return false;
+    if (r.repeat === "daily") return true;
+    if (r.repeat === "weekly") return fromKey(k).getDay() === fromKey(r.date).getDay();
+    return k === r.date;
+  }
+  const BELL_SVG = '<svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z"/></svg>';
+
+  function renderReminders() {
+    const ul = $("reminders");
+    ul.textContent = "";
+    const list = liveReminders().filter(r => occursOn(r, selected)).sort((a, b) => a.time.localeCompare(b.time));
+    if (!list.length) {
+      const li = document.createElement("li"); li.className = "nothing"; li.textContent = "На этот день напоминаний нет"; ul.appendChild(li);
+    }
+    for (const r of list) {
+      const li = document.createElement("li"); li.className = "rem";
+      const open = document.createElement("button"); open.type = "button"; open.className = "open";
+      open.insertAdjacentHTML("beforeend", BELL_SVG);
+      const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = r.text || "Напоминание";
+      const sm = document.createElement("small"); sm.textContent = `${r.time} · ${REPEATS[r.repeat]}`; txt.appendChild(sm);
+      open.appendChild(txt);
+      open.addEventListener("click", () => openReminder(r));
+      const cal = document.createElement("button"); cal.type = "button"; cal.className = "soft-btn cal"; cal.textContent = "в календарь";
+      cal.addEventListener("click", () => addToCalendar(r));
+      li.append(open, cal);
+      ul.appendChild(li);
+    }
+  }
+
+  const rwrap = $("rsheet-wrap");
+  const rform = { id: null, repeat: "none", cal: true };
+  function renderRepeat() {
+    const box = $("r-repeat"); box.textContent = "";
+    for (const [k, v] of Object.entries(REPEATS)) box.appendChild(chip(v, rform.repeat === k, () => { rform.repeat = k; renderRepeat(); }));
+    $("r-cal").classList.toggle("on", rform.cal);
+    $("r-cal").setAttribute("aria-pressed", rform.cal);
+  }
+  function openReminder(r) {
+    rform.id = r ? r.id : null;
+    rform.repeat = r ? r.repeat : "none";
+    rform.cal = !r;
+    $("r-text").value = r ? r.text : "";
+    $("r-date").value = r ? r.date : selected;
+    let t = "";
+    if (!r) { const d = new Date(Date.now() + 60 * 60 * 1000); t = `${pad(d.getHours())}:00`; }
+    $("r-time").value = r ? r.time : t;
+    $("rsheet-title").textContent = r ? "Напоминание" : "Новое напоминание";
+    $("r-delete").hidden = !r;
+    renderRepeat();
+    rwrap.classList.add("on");
+  }
+  const closeReminder = () => rwrap.classList.remove("on");
+  $("add-reminder").addEventListener("click", () => openReminder(null));
+  $("r-cancel").addEventListener("click", closeReminder);
+  $("r-cal").addEventListener("click", () => { rform.cal = !rform.cal; renderRepeat(); });
+  rwrap.addEventListener("click", e => { if (e.target === rwrap) closeReminder(); });
+
+  $("rsheet").addEventListener("submit", e => {
+    e.preventDefault();
+    const now = Date.now();
+    const data = { text: $("r-text").value.trim(), date: $("r-date").value, time: $("r-time").value, repeat: rform.repeat };
+    if (!data.text || !data.date || !data.time) return;
+    let r;
+    if (rform.id) {
+      r = db.reminders.find(x => x.id === rform.id);
+      Object.assign(r, data, { updated: now });
+    } else {
+      r = { id: uid(), ...data, created: now, updated: now };
+      db.reminders.push(r);
+    }
+    unfire(r.id);
+    persist();
+    closeReminder();
+    if (data.date !== selected && !occursOn(r, selected)) {
+      selected = data.date;
+      view = fromKey(data.date); view.setDate(1);
+    }
+    renderAll();
+    if (rform.cal) addToCalendar(r);
+    else toast("Напоминание сохранено");
+  });
+  $("r-delete").addEventListener("click", () => {
+    if (!confirm("Удалить напоминание? Если оно уже в календаре телефона, там его нужно удалить отдельно.")) return;
+    Object.assign(db.reminders.find(x => x.id === rform.id), { deleted: true, updated: Date.now() });
+    persist();
+    closeReminder();
+    renderAll();
+    toast("Напоминание удалено");
+  });
+
+  // Календарь телефона показывает уведомление даже при закрытом сайте
+  function icsEscape(s) { return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function icsFold(line) {
+    const enc = new TextEncoder();
+    let out = "", cur = "", bytes = 0;
+    for (const ch of line) {
+      const n = enc.encode(ch).length;
+      if (bytes + n > 73) { out += cur + "\r\n "; cur = ""; bytes = 1; }
+      cur += ch; bytes += n;
+    }
+    return out + cur;
+  }
+  function buildIcs(r) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const start = r.date.replace(/-/g, "") + "T" + r.time.replace(":", "") + "00";
+    const text = r.text || "Напоминание";
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//kristina-diary//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${r.id}@kristina-diary`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${start}`,
+      "DURATION:PT15M",
+      `SUMMARY:${icsEscape(text)}`,
+      "DESCRIPTION:Напоминание из дневника",
+      ...(r.repeat === "daily" ? ["RRULE:FREQ=DAILY"] : r.repeat === "weekly" ? ["RRULE:FREQ=WEEKLY"] : []),
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(text)}`, "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+  }
+  function addToCalendar(r) {
+    const blob = new Blob([buildIcs(r)], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `napominanie-${r.date}-${r.time.replace(":", "")}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast("Открой файл и нажми «Добавить в календарь»");
+  }
+
+  // Если дневник открыт в нужное время — напоминание всплывает прямо здесь
+  const FIRED = "kristina-diary-fired";
+  const firedMap = () => { try { return JSON.parse(localStorage.getItem(FIRED) || "{}"); } catch { return {}; } };
+  function unfire(id) { const m = firedMap(); delete m[id]; localStorage.setItem(FIRED, JSON.stringify(m)); }
+  const alarmQueue = [];
+  function checkReminders() {
+    const now = new Date(), k = keyOf(now), t = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const m = firedMap();
+    let changed = false;
+    for (const r of liveReminders()) {
+      if (!occursOn(r, k) || r.time > t || m[r.id] === k) continue;
+      const [hh, mm] = r.time.split(":").map(Number);
+      const due = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+      m[r.id] = k; changed = true;
+      if (now - due < 12 * 3600e3 && (r.updated || 0) < due.getTime()) alarmQueue.push(r);
+    }
+    if (changed) localStorage.setItem(FIRED, JSON.stringify(m));
+    showNextAlarm();
+  }
+  function showNextAlarm() {
+    const aw = $("alarm-wrap");
+    if (aw.classList.contains("on") || !alarmQueue.length) return;
+    const r = alarmQueue.shift();
+    $("alarm-when").textContent = `Золотце, напоминаю · ${r.time}`;
+    $("alarm-text").textContent = r.text || "Напоминание";
+    aw.classList.add("on");
+    if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+  }
+  $("alarm-ok").addEventListener("click", () => { $("alarm-wrap").classList.remove("on"); setTimeout(showNextAlarm, 400); });
+
   function renderAll() { renderCalendar(); renderDay(); renderStats(); renderBackup(); }
 
   // Другая вкладка или копия могла изменить данные
@@ -865,7 +1164,12 @@
   addEventListener("resize", resize);
   requestAnimationFrame(draw);
 
-  load().then(renderAll);
+  load().then(() => {
+    renderAll();
+    checkReminders();
+    setInterval(checkReminders, 20000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkReminders(); });
+  });
 </script>
 </body>
 </html>
