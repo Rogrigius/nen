@@ -212,6 +212,11 @@
   .finale .sign { font-family: "Marck Script", cursive; font-size: 26px; color: #ffb3cf; margin-top: 8px; }
   .finale .row { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
   .finale .soft-btn { font-size: 16px; padding: 8px 18px; }
+  @media (max-width: 360px) {
+    .finale { padding: 0 14px; }
+    .finale .row { gap: 8px; }
+    .finale .soft-btn { font-size: 15px; padding: 7px 12px; }
+  }
 
   .spark {
     position: fixed;
@@ -235,7 +240,7 @@
 
 <section class="intro" id="intro">
   <div class="name">Кристина</div>
-  <p>Это небо я зажёг для тебя.</p>
+  <p>Это небо я зажёг для тебя, золотце.</p>
   <p>Здесь спрятаны слова, которые я хочу, чтобы ты помнила всегда, особенно когда тревожно.</p>
   <button class="soft-btn" id="start" type="button">Открыть небо</button>
 </section>
@@ -255,7 +260,7 @@
 </div>
 
 <section class="finale" id="finale">
-  <div class="name">Кристина,</div>
+  <div class="name">Золотце моё,</div>
   <p>ни о чём не переживай. Я рядом — сегодня, завтра и всегда.</p>
   <div class="sign">Люблю тебя</div>
   <div class="row">
@@ -267,7 +272,7 @@
 <script>
   const MESSAGES = [
     ["Почему я тебя люблю", "За то, как ты смеёшься — так, что хочется смеяться всем вокруг."],
-    ["Если тревожно", "Сделай медленный вдох и такой же выдох. Всё, что тебя сейчас волнует, решаемо. И решать это ты будешь не одна."],
+    ["Если тревожно", "Золотце, сделай медленный вдох и такой же выдох. Всё, что тебя сейчас волнует, решаемо. И решать это ты будешь не одна."],
     ["Почему я тебя люблю", "За твою доброту. Ты замечаешь то, мимо чего другие проходят."],
     ["Помни", "Тебе не нужно быть идеальной. Мне нужна именно ты — настоящая."],
     ["Если тяжёлый день", "Плохие дни заканчиваются. А я остаюсь."],
@@ -279,7 +284,7 @@
     ["Если страшно", "Не нужно знать, чем всё закончится. Достаточно знать, что мы вместе."],
     ["Почему я тебя люблю", "За то, что с тобой спокойно. Ты — мой дом."],
     ["Обещаю", "Я не исчезну, не отвернусь и не перестану тебя любить."],
-    ["Просто так", "Я очень счастлив, что ты у меня есть."]
+    ["Просто так", "Ты моё золотце. Я очень счастлив, что ты у меня есть."]
   ];
   const N = MESSAGES.length;
   const STORE = "kristina-stars-v1";
@@ -354,7 +359,8 @@
   const msgFor = [6, 0, 9, 3, 12, 1, 7, 13, 4, 10, 2, 11, 5, 8];
 
   function heartPoints() {
-    const top = Math.max(84, H * .14), bottom = H - Math.max(250, H * .36);
+    const finaleTop = document.getElementById("finale").getBoundingClientRect().top;
+    const top = Math.max(84, H * .14), bottom = Math.min(H - Math.max(250, H * .36), finaleTop - 28);
     const size = Math.min(W * .42, (bottom - top) / 2.05, 230);
     const cx = W / 2, cy = (top + bottom) / 2 - size * .05;
     const curve = t => ({
@@ -491,6 +497,7 @@
   requestAnimationFrame(drawSky);
   buildStars();
   layout();
+  if (document.fonts) document.fonts.ready.then(layout);
   addEventListener("resize", () => { resizeSky(); layout(); });
 
   function enter() {
