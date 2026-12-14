@@ -218,6 +218,66 @@
     .finale .soft-btn { font-size: 15px; padding: 7px 12px; }
   }
 
+  .together { font-size: 18px; font-style: italic; color: var(--muted); letter-spacing: .3px; }
+  .together b { color: var(--gold); font-style: normal; font-weight: 600; }
+  .intro .together { opacity: 0; animation: rise 1.6s 3.2s ease forwards; }
+  .finale .together { margin-top: 6px; }
+
+  /* ---------- Луна: записка дня ---------- */
+  .moon {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    width: 46px;
+    height: 46px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .moon::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    box-shadow: inset -8px 3px 0 0 #ffe7b0;
+    filter: drop-shadow(0 0 8px rgba(255, 220, 150, .75));
+    transform: rotate(-20deg);
+  }
+  .moon.new::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb3cf;
+    box-shadow: 0 0 8px 2px rgba(255, 150, 190, .8);
+    animation: breathe 2s ease-in-out infinite;
+  }
+  .moon:focus-visible { outline: 1px dashed var(--gold); outline-offset: 2px; border-radius: 50%; }
+
+  /* ---------- Желание ---------- */
+  .wish {
+    position: fixed;
+    left: 50%;
+    bottom: max(26px, env(safe-area-inset-bottom));
+    z-index: 25;
+    font-size: 18px;
+    padding: 10px 22px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 10px);
+    transition: opacity .6s, visibility .6s, transform .6s;
+  }
+  .wish.top { bottom: auto; top: max(16px, env(safe-area-inset-top)); }
+  .wish.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .wish.on:active { transform: translate(-50%, 0) scale(.97); }
+
   .spark {
     position: fixed;
     z-index: 15;
@@ -242,13 +302,17 @@
   <div class="name">Кристина</div>
   <p>Это небо я зажёг для тебя, золотце.</p>
   <p>Здесь спрятаны слова, которые я хочу, чтобы ты помнила всегда, особенно когда тревожно.</p>
+  <div class="together" id="together-intro" hidden></div>
   <button class="soft-btn" id="start" type="button">Открыть небо</button>
 </section>
 
 <main class="stage" id="stage" aria-label="Звёздное небо">
   <svg class="lines" id="lines" aria-hidden="true"><path class="fill" id="heart-fill" d=""/><path id="heart-line" d=""/></svg>
   <div class="hud" id="hud"></div>
+  <button class="moon" id="moon" type="button" aria-label="Записка на сегодня"></button>
 </main>
+
+<button class="soft-btn wish" id="wish" type="button">✦ Загадай желание</button>
 
 <div class="card-wrap" id="card-wrap" role="dialog" aria-modal="true" aria-labelledby="card-msg">
   <div class="card">
@@ -262,6 +326,7 @@
 <section class="finale" id="finale">
   <div class="name">Золотце моё,</div>
   <p>ни о чём не переживай. Я рядом — сегодня, завтра и всегда.</p>
+  <div class="together" id="together-finale" hidden></div>
   <div class="sign">Люблю тебя</div>
   <div class="row">
     <button class="soft-btn" id="reread" type="button">Перечитать звёзды</button>
@@ -286,6 +351,56 @@
     ["Обещаю", "Я не исчезну, не отвернусь и не перестану тебя любить."],
     ["Просто так", "Ты моё золотце. Я очень счастлив, что ты у меня есть."]
   ];
+  // Дата, с которой вы вместе, в формате "ГГГГ-ММ-ДД". Пока null — счётчик скрыт
+  const TOGETHER_SINCE = null;
+
+  // Записка дня под луной: каждый день следующая по кругу
+  const DAILY = [
+    "Золотце, сегодня просто будь собой — этого более чем достаточно.",
+    "Если сегодня что-то пойдёт не так — это не страшно. Вечером я всё равно буду рядом.",
+    "Я сейчас думаю о тебе. Да, прямо сейчас.",
+    "Не забудь сегодня поесть, выпить воды и хотя бы раз улыбнуться. Последнее — для меня.",
+    "Ты не обязана всё успеть. Успей главное — береги себя.",
+    "Сегодня отличный день, чтобы обнять меня. Впрочем, как и любой другой.",
+    "Ты делаешь мою жизнь теплее. Каждый день.",
+    "Если тревога постучится — скажи ей, что у тебя есть я.",
+    "Ты умница. Даже в те дни, когда сама в это не веришь.",
+    "Маленькое напоминание: тебя очень любят.",
+    "Сделай сегодня что-нибудь приятное только для себя. Это приказ, золотце.",
+    "Мне повезло больше всех: у меня есть ты.",
+    "Всё, что тебя тревожит, мы решим вместе. По одному шагу.",
+    "Ты красивая. И сегодня тоже, даже если так не кажется.",
+    "Я горжусь тобой. Чаще, чем говорю вслух.",
+    "Дыши глубже. Ты справляешься лучше, чем думаешь.",
+    "Сегодня я снова выбираю тебя. И завтра тоже.",
+    "Если устала — отдохни. Мир подождёт, а я тем более.",
+    "Твоя улыбка — моё любимое время суток.",
+    "Не сравнивай себя ни с кем. Ты одна такая.",
+    "Я рядом, даже когда мы не рядом.",
+    "Сегодня можно не быть сильной. Можно просто прийти ко мне.",
+    "Ты — моё самое тёплое место на свете.",
+    "Пусть сегодня случится что-то хорошее. А если нет — я это устрою.",
+    "Ни о чём не переживай. Правда.",
+    "Спасибо, что ты есть. Просто спасибо.",
+    "Каждый день с тобой — подарок, который я не устаю открывать.",
+    "Помни: плохое настроение — это погода, а не климат.",
+    "Ты заслуживаешь всего самого лучшего. И я постараюсь.",
+    "Улыбнись. Где-то я улыбаюсь тебе в ответ.",
+    "Что бы ни случилось сегодня — завтра будет новый день, золотце. И я в нём тоже буду."
+  ];
+
+  // Ответы падающей звезды
+  const WISHES = [
+    "Загадала? Не говори вслух. Но я сделаю всё, чтобы оно сбылось.",
+    "Звёзды услышали. А я тем более.",
+    "Это желание уже в пути. Я лично прослежу.",
+    "Если оно про нас — считай, уже сбылось.",
+    "Хорошее желание. Я это чувствую.",
+    "Записал на небе. Почерк у звёзд красивый, не перепутают.",
+    "Пусть сбудется. А пока — я рядом.",
+    "Даже если не сбудется сразу — я подожду вместе с тобой."
+  ];
+
   const N = MESSAGES.length;
   const STORE = "kristina-stars-v1";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -326,13 +441,21 @@
       meteors.push({ x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, vx: -(4 + Math.random() * 3), vy: 2 + Math.random() * 1.5, life: 1 });
     }
     for (const m of meteors) {
-      const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 18, m.y - m.vy * 18);
-      g.addColorStop(0, `rgba(255,255,255,${m.life})`);
-      g.addColorStop(1, "rgba(255,255,255,0)");
+      const tail = m.gold ? 30 : 18, col = m.gold ? "255,222,150" : "255,255,255";
+      const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * tail, m.y - m.vy * tail);
+      g.addColorStop(0, `rgba(${col},${Math.min(1, m.life)})`);
+      g.addColorStop(1, `rgba(${col},0)`);
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 18, m.y - m.vy * 18); ctx.stroke();
-      m.x += m.vx; m.y += m.vy; m.life -= .012;
+      ctx.strokeStyle = g; ctx.lineWidth = m.gold ? 2.6 : 1.6;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * tail, m.y - m.vy * tail); ctx.stroke();
+      if (m.gold) {
+        ctx.globalAlpha = Math.min(1, m.life);
+        ctx.fillStyle = "#fff6dc";
+        ctx.shadowColor = "rgba(255,210,122,.9)"; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(m.x, m.y, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      m.x += m.vx; m.y += m.vy; m.life -= m.gold ? .007 : .012;
     }
     meteors = meteors.filter(m => m.life > 0);
     ctx.globalAlpha = 1;
@@ -436,6 +559,14 @@
     }
   }
 
+  function showCard(kind, msg, num) {
+    document.getElementById("card-kind").textContent = kind;
+    document.getElementById("card-msg").textContent = msg;
+    document.getElementById("card-num").textContent = num;
+    wrap.classList.add("on");
+    document.getElementById("card-close").focus({ preventScroll: true });
+  }
+
   function openStar(i) {
     const [kind, msg] = MESSAGES[msgFor[i]];
     const wasNew = !opened.has(i);
@@ -443,13 +574,65 @@
     localStorage.setItem(STORE, JSON.stringify([...opened]));
     stars[i].classList.add("open");
     sparkle(points[i].x, points[i].y);
-    document.getElementById("card-kind").textContent = kind;
-    document.getElementById("card-msg").textContent = msg;
-    document.getElementById("card-num").textContent = finished ? "" : `звезда ${opened.size} из ${N}`;
-    wrap.classList.add("on");
-    document.getElementById("card-close").focus({ preventScroll: true });
+    showCard(kind, msg, finished ? "" : `звезда ${opened.size} из ${N}`);
     pendingFinale = wasNew && opened.size === N && !finished;
     updateHud();
+  }
+
+  /* ---------- Записка дня ---------- */
+  const moon = document.getElementById("moon");
+  const DAILY_SEEN = "kristina-daily-seen";
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  const dayNumber = Math.round(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 864e5 - now.getTimezoneOffset() / 1440);
+  if (localStorage.getItem(DAILY_SEEN) !== todayKey) moon.classList.add("new");
+  moon.addEventListener("click", () => {
+    localStorage.setItem(DAILY_SEEN, todayKey);
+    moon.classList.remove("new");
+    const r = moon.getBoundingClientRect();
+    sparkle(r.left + r.width / 2, r.top + r.height / 2);
+    const date = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+    showCard("Записка на сегодня", DAILY[dayNumber % DAILY.length], `${date} · завтра будет новая`);
+  });
+
+  /* ---------- Падающая звезда для желания ---------- */
+  const wishBtn = document.getElementById("wish");
+  let wishHide = 0, lastWish = -1;
+  function scheduleWish(delay) { setTimeout(launchWish, delay); }
+  function launchWish() {
+    if (document.hidden || wrap.classList.contains("on")) return scheduleWish(4000);
+    meteors.push({ gold: true, x: W * (.55 + Math.random() * .35), y: H * (.05 + Math.random() * .15), vx: -(3 + Math.random() * 1.5), vy: 1.6 + Math.random(), life: 1.3 });
+    wishBtn.classList.toggle("top", finale.classList.contains("on"));
+    wishBtn.classList.add("on");
+    clearTimeout(wishHide);
+    wishHide = setTimeout(() => wishBtn.classList.remove("on"), 8000);
+    scheduleWish(30000 + Math.random() * 25000);
+  }
+  wishBtn.addEventListener("click", () => {
+    wishBtn.classList.remove("on");
+    let k;
+    do { k = Math.floor(Math.random() * WISHES.length); } while (k === lastWish);
+    lastWish = k;
+    showCard("Желание", WISHES[k], "");
+  });
+
+  /* ---------- Сколько мы вместе ---------- */
+  function daysWord(n) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "день";
+    if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return "дня";
+    return "дней";
+  }
+  if (TOGETHER_SINCE) {
+    const [y, m, d] = TOGETHER_SINCE.split("-").map(Number);
+    const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(y, m - 1, d)) / 864e5);
+    if (days >= 0) {
+      for (const id of ["together-intro", "together-finale"]) {
+        const el = document.getElementById(id);
+        el.innerHTML = `мы вместе уже <b>${days}</b> ${daysWord(days)}`;
+        el.hidden = false;
+      }
+    }
   }
 
   function closeCard() {
@@ -505,6 +688,7 @@
     stage.classList.add("on");
     updateHud();
     if (opened.size === N) showFinale(false);
+    scheduleWish(12000);
   }
   document.getElementById("start").addEventListener("click", enter);
 </script>
