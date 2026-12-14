@@ -258,6 +258,25 @@
     box-shadow: 0 0 8px 2px rgba(255, 150, 190, .8);
     animation: breathe 2s ease-in-out infinite;
   }
+  .diary-link {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+  }
+  .diary-link svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #ffe7b0;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(255, 220, 150, .7));
+  }
+  .diary-link circle { fill: #ffb3cf; stroke: none; }
   .moon:focus-visible { outline: 1px dashed var(--gold); outline-offset: 2px; border-radius: 50%; }
 
   /* ---------- Желание ---------- */
@@ -310,6 +329,7 @@
   <svg class="lines" id="lines" aria-hidden="true"><path class="fill" id="heart-fill" d=""/><path id="heart-line" d=""/></svg>
   <div class="hud" id="hud"></div>
   <button class="moon" id="moon" type="button" aria-label="Записка на сегодня"></button>
+  <a class="diary-link" href="diary.html" aria-label="Дневник"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></a>
 </main>
 
 <button class="soft-btn wish" id="wish" type="button">✦ Загадай желание</button>
