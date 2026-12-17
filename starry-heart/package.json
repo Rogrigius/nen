@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/migrate.mjs",
-    "start": "next start"
+    "start": "next start",
+    "serve": "next start -H 127.0.0.1 -p 3100"
   },
   "engines": {
     "node": ">=20"

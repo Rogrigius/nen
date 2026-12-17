@@ -628,10 +628,23 @@
   /* ---------- Сервер ----------
      Телефон хранит копию и отправляет на сервер всё, что изменилось с прошлой отправки.
      Сервер оставляет более позднюю правку и возвращает полный дневник, включая записи второго телефона. */
+  // Адрес сервера на домашнем ПК. Пусто — тот же сайт, с которого открыт дневник;
+  // на GitHub Pages сервера нет, и без адреса дневник живёт только в телефоне.
+  const API_BASE = "";
+  const API = API_BASE.replace(/\/+$/, "") || (location.hostname.endsWith("github.io") ? null : "");
   const PUSHED = "kristina-diary-pushed";
+  const TOKEN = "kristina-diary-token";
   let syncTimer = 0, syncing = false, syncAgain = false, authed = null;
 
+  function api(path, body) {
+    const headers = { "Content-Type": "application/json" };
+    const token = localStorage.getItem(TOKEN);
+    if (token) headers.Authorization = "Bearer " + token;
+    return fetch(API + path, { method: "POST", headers, body: JSON.stringify(body || {}) });
+  }
+
   function scheduleSync(delay = 600) {
+    if (API === null) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(sync, delay);
   }
@@ -655,11 +668,13 @@
     el.textContent = {
       ok: "всё бережно хранится на сервере",
       sync: "сохраняю…",
-      offline: "нет связи — сохраню, когда появится",
-      locked: "нужно войти"
+      offline: "сервер недоступен — записи в телефоне, отправлю позже",
+      locked: "нужно войти",
+      local: "всё бережно хранится в твоём телефоне"
     }[state];
   }
   async function sync() {
+    if (API === null) { setStatus("local"); return; }
     if (authed === false) return;
     if (syncing) { syncAgain = true; return; }
     syncing = true;
@@ -668,13 +683,8 @@
     const changes = changedSince(since);
     if (changes.entries.length || changes.reminders.length || Object.keys(changes.notes).length) setStatus("sync");
     try {
-      const r = await fetch("/api/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify(changes)
-      });
-      if (r.status === 401) { authed = false; setStatus("locked"); showLogin(); return; }
+      const r = await api("/api/sync", changes);
+      if (r.status === 401) { authed = false; localStorage.removeItem(TOKEN); setStatus("locked"); showLogin(); return; }
       if (!r.ok) throw new Error(String(r.status));
       const data = await r.json();
       authed = true;
@@ -706,13 +716,10 @@
     err.textContent = "";
     btn.disabled = true;
     try {
-      const r = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({ password: document.getElementById("login-pass").value })
-      });
+      const r = await api("/api/login", { password: document.getElementById("login-pass").value });
       if (r.ok) {
+        const { token } = await r.json();
+        localStorage.setItem(TOKEN, token);
         authed = true;
         document.getElementById("login-pass").value = "";
         document.getElementById("login-wrap").classList.remove("on");
@@ -740,9 +747,10 @@
       toast("Нет связи — сначала дождись сохранения на сервере");
       return;
     }
-    try { await fetch("/api/logout", { method: "POST", credentials: "same-origin" }); } catch {}
+    try { await api("/api/logout"); } catch {}
     localStorage.removeItem(KEY);
     localStorage.removeItem(PUSHED);
+    localStorage.removeItem(TOKEN);
     try { indexedDB.deleteDatabase("kristina-diary"); } catch {}
     location.reload();
   }
@@ -957,8 +965,10 @@
   /* ---------- Копия ---------- */
   function renderBackup() {
     const last = Number(localStorage.getItem(BACKUP_KEY)) || 0;
-    document.getElementById("backup-text").textContent =
-      "Записи хранятся на сервере, а в телефоне — их копия, чтобы дневник открывался и без интернета. "
+    document.getElementById("logout").hidden = API === null;
+    document.getElementById("backup-text").textContent = (API === null
+      ? "Записи хранятся в этом телефоне. Раз в неделю сохраняй копию в «Файлы» — с ней дневник можно восстановить. "
+      : "Записи хранятся на сервере, а в телефоне — их копия, чтобы дневник открывался и без интернета. ")
       + "Файл-копию можно сохранить на всякий случай. Через «Загрузить копию» переносятся записи из старого дневника."
       + (last ? ` Последняя копия: ${new Date(last).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}.` : "");
   }

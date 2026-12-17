@@ -356,6 +356,13 @@
   @keyframes ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
   .alarm-text { font-size: 24px; line-height: 1.35; margin: 10px 0 20px; overflow-wrap: anywhere; }
 
+  .login-wrap { z-index: 70; background: rgba(5, 8, 22, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .login-title { font-family: "Marck Script", cursive; font-weight: 400; font-size: 46px; color: var(--gold); text-shadow: 0 0 20px rgba(255, 210, 122, .45); }
+  .login-sub { color: var(--muted); font-style: italic; margin: 4px 0 16px; }
+  .login-pass { text-align: center; letter-spacing: 3px; }
+  .login-err { min-height: 24px; margin: 8px 0 6px; color: #ffc3cf; font-size: 16px; }
+  #sync-status[data-state="offline"], #sync-status[data-state="locked"] { color: #ffc3cf; }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -390,7 +397,7 @@
   <header>
     <div class="top"><a class="back" href="./">← к звёздам</a></div>
     <h1>Дневник</h1>
-    <div class="sub">всё бережно хранится в твоём телефоне</div>
+    <div class="sub" id="sync-status" data-state="sync">открываю…</div>
   </header>
 
   <section class="glass" aria-label="Календарь">
@@ -431,7 +438,8 @@
       <button class="soft-btn" id="import" type="button">Загрузить копию</button>
       <input type="file" id="import-file" accept="application/json,.json">
     </div>
-    <p style="margin-bottom:0">Чтобы записи хранились надёжнее, добавь страницу на экран «Домой»: в Safari «Поделиться» → «На экран Домой».</p>
+    <p>Добавь дневник на экран «Домой», и он будет открываться как приложение: в Safari «Поделиться» → «На экран Домой».</p>
+    <div class="row"><button class="soft-btn danger" id="logout" type="button">Выйти на этом устройстве</button></div>
   </section>
 </div>
 
@@ -509,6 +517,17 @@
     <div class="alarm-text" id="alarm-text"></div>
     <button class="soft-btn gold" id="alarm-ok" type="button">Хорошо</button>
   </div>
+</div>
+
+<div class="sheet-wrap alarm-wrap login-wrap" id="login-wrap" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <form class="alarm" id="login-form">
+    <h3 id="login-title" class="login-title">Дневник</h3>
+    <p class="login-sub">Он только для нас двоих. Введи наш пароль.</p>
+    <input class="time-input login-pass" id="login-pass" type="password" autocomplete="current-password" aria-label="Пароль" required>
+    <div class="login-err" id="login-err" role="alert"></div>
+    <button class="soft-btn gold" type="submit">Войти</button>
+    <div style="margin-top:14px"><a class="back" href="/">← к звёздам</a></div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -595,11 +614,145 @@
   function readLocal() {
     try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; }
   }
-  function persist() {
-    db.updated = Date.now();
+  function saveLocal() {
     const json = JSON.stringify(db);
     try { localStorage.setItem(KEY, json); } catch {}
     idbPut(json).catch(() => {});
+  }
+  function persist() {
+    db.updated = Date.now();
+    saveLocal();
+    scheduleSync();
+  }
+
+  /* ---------- Сервер ----------
+     Телефон хранит копию и отправляет на сервер всё, что изменилось с прошлой отправки.
+     Сервер оставляет более позднюю правку и возвращает полный дневник, включая записи второго телефона. */
+  // Адрес сервера на домашнем ПК. Пусто — тот же сайт, с которого открыт дневник;
+  // на GitHub Pages сервера нет, и без адреса дневник живёт только в телефоне.
+  const API_BASE = "";
+  const API = API_BASE.replace(/\/+$/, "") || (location.hostname.endsWith("github.io") ? null : "");
+  const PUSHED = "kristina-diary-pushed";
+  const TOKEN = "kristina-diary-token";
+  let syncTimer = 0, syncing = false, syncAgain = false, authed = null;
+
+  function api(path, body) {
+    const headers = { "Content-Type": "application/json" };
+    const token = localStorage.getItem(TOKEN);
+    if (token) headers.Authorization = "Bearer " + token;
+    return fetch(API + path, { method: "POST", headers, body: JSON.stringify(body || {}) });
+  }
+
+  function scheduleSync(delay = 600) {
+    if (API === null) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(sync, delay);
+  }
+  function maxUpdated() {
+    let m = 0;
+    for (const e of db.entries) m = Math.max(m, e.updated || 0);
+    for (const r of db.reminders || []) m = Math.max(m, r.updated || 0);
+    for (const n of Object.values(db.notes)) m = Math.max(m, n.updated || 0);
+    return m;
+  }
+  function changedSince(t) {
+    return {
+      entries: db.entries.filter(e => (e.updated || 0) > t),
+      reminders: (db.reminders || []).filter(r => (r.updated || 0) > t),
+      notes: Object.fromEntries(Object.entries(db.notes).filter(([, n]) => (n.updated || 0) > t))
+    };
+  }
+  function setStatus(state) {
+    const el = document.getElementById("sync-status");
+    el.dataset.state = state;
+    el.textContent = {
+      ok: "всё бережно хранится на сервере",
+      sync: "сохраняю…",
+      offline: "сервер недоступен — записи в телефоне, отправлю позже",
+      locked: "нужно войти",
+      local: "всё бережно хранится в твоём телефоне"
+    }[state];
+  }
+  async function sync() {
+    if (API === null) { setStatus("local"); return; }
+    if (authed === false) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true;
+    const since = Number(localStorage.getItem(PUSHED)) || 0;
+    const sentUpTo = maxUpdated();
+    const changes = changedSince(since);
+    if (changes.entries.length || changes.reminders.length || Object.keys(changes.notes).length) setStatus("sync");
+    try {
+      const r = await api("/api/sync", changes);
+      if (r.status === 401) { authed = false; localStorage.removeItem(TOKEN); setStatus("locked"); showLogin(); return; }
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      authed = true;
+      localStorage.setItem(PUSHED, String(sentUpTo));
+      if (validDb(data)) {
+        db = merge(db, clean(data));
+        saveLocal();
+        renderAll();
+      }
+      setStatus("ok");
+    } catch {
+      setStatus("offline");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(sync, 15000);
+    } finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; scheduleSync(100); }
+    }
+  }
+
+  function showLogin() {
+    document.getElementById("login-wrap").classList.add("on");
+    setTimeout(() => document.getElementById("login-pass").focus(), 350);
+  }
+  document.getElementById("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = document.getElementById("login-err");
+    const btn = e.target.querySelector("button[type=submit]");
+    err.textContent = "";
+    btn.disabled = true;
+    try {
+      const r = await api("/api/login", { password: document.getElementById("login-pass").value });
+      if (r.ok) {
+        const { token } = await r.json();
+        localStorage.setItem(TOKEN, token);
+        authed = true;
+        document.getElementById("login-pass").value = "";
+        document.getElementById("login-wrap").classList.remove("on");
+        localStorage.removeItem(PUSHED);
+        await sync();
+        toast("Добро пожаловать, золотце");
+      } else {
+        err.textContent = {
+          401: "Пароль не подошёл",
+          429: "Слишком много попыток — подожди 15 минут",
+          503: "Пароль ещё не задан. Попроси его настроить"
+        }[r.status] || "Что-то пошло не так, попробуй ещё раз";
+      }
+    } catch {
+      err.textContent = "Нет связи с сервером";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function logout() {
+    if (!confirm("Выйти на этом устройстве? Записи останутся на сервере, а из этого телефона будут стёрты.")) return;
+    await sync();
+    if (document.getElementById("sync-status").dataset.state !== "ok") {
+      toast("Нет связи — сначала дождись сохранения на сервере");
+      return;
+    }
+    try { await api("/api/logout"); } catch {}
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(PUSHED);
+    localStorage.removeItem(TOKEN);
+    try { indexedDB.deleteDatabase("kristina-diary"); } catch {}
+    location.reload();
   }
 
   function merge(a, b) {
@@ -655,7 +808,7 @@
     try { const raw = await idbGet(); fromIdb = raw ? JSON.parse(raw) : null; } catch {}
     const parts = [local, fromIdb].filter(validDb).map(clean);
     db = parts.reduce((acc, p) => merge(acc, p), db);
-    if (parts.length) persist();
+    if (parts.length) saveLocal();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   }
 
@@ -812,15 +965,12 @@
   /* ---------- Копия ---------- */
   function renderBackup() {
     const last = Number(localStorage.getItem(BACKUP_KEY)) || 0;
-    const count = live().length + Object.values(db.notes).filter(n => n.text.trim()).length;
-    const el = document.getElementById("backup-text");
-    const stale = count > 0 && (!last || db.updated > last) && Date.now() - last > 7 * 864e5;
-    document.getElementById("backup").classList.toggle("warn", stale);
-    el.textContent = (last
-      ? `Последняя копия: ${new Date(last).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}. `
-      : "Копию ещё не сохраняли. ")
-      + "Записи хранятся только в этом телефоне. Раз в неделю сохраняй копию в «Файлы» — с ней дневник можно восстановить или перенести на другой телефон."
-      + (stale ? " Пора сохранить новую копию." : "");
+    document.getElementById("logout").hidden = API === null;
+    document.getElementById("backup-text").textContent = (API === null
+      ? "Записи хранятся в этом телефоне. Раз в неделю сохраняй копию в «Файлы» — с ней дневник можно восстановить. "
+      : "Записи хранятся на сервере, а в телефоне — их копия, чтобы дневник открывался и без интернета. ")
+      + "Файл-копию можно сохранить на всякий случай. Через «Загрузить копию» переносятся записи из старого дневника."
+      + (last ? ` Последняя копия: ${new Date(last).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}.` : "");
   }
 
   async function exportBackup() {
@@ -854,6 +1004,7 @@
       if (!validDb(data)) throw new Error("bad");
       const before = live().length;
       db = merge(db, clean(data));
+      localStorage.removeItem(PUSHED);
       persist();
       renderAll();
       toast(`Копия загружена, новых записей: ${Math.max(0, live().length - before)}`);
@@ -1164,11 +1315,16 @@
   addEventListener("resize", resize);
   requestAnimationFrame(draw);
 
+  document.getElementById("logout").addEventListener("click", logout);
+
   load().then(() => {
     renderAll();
+    sync();
     checkReminders();
     setInterval(checkReminders, 20000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkReminders(); });
+    setInterval(() => { if (!document.hidden) sync(); }, 45000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkReminders(); sync(); } });
+    addEventListener("online", () => sync());
   });
 </script>
 </body>

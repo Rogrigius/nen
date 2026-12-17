@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server";
-import { clientIp, createSession, json, passwordMatches, recordFailure, sameOrigin, tooManyFailures } from "@/lib/auth";
+import { clientIp, createSession, json, passwordMatches, recordFailure, tooManyFailures, trustedOrigin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  if (!sameOrigin(req)) return json({ error: "forbidden" }, 403);
+  if (!trustedOrigin(req)) return json({ error: "forbidden" }, 403);
   const ip = clientIp(req);
   if (await tooManyFailures(ip)) return json({ error: "too_many" }, 429);
   let password = "";
@@ -20,7 +20,5 @@ export async function POST(req: NextRequest) {
     await recordFailure(ip);
     return json({ error: "wrong" }, 401);
   }
-  const res = json({ ok: true });
-  await createSession(res);
-  return res;
+  return json({ ok: true, token: await createSession() });
 }
