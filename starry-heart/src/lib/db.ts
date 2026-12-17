@@ -30,12 +30,12 @@ export async function sql<T = Record<string, unknown>>(text: string, params: unk
 
 async function startLocal(): Promise<PGlite> {
   // Two processes writing one PGlite folder corrupt it, and production builds run
-  // several workers, so builds get a fresh in-memory database. On the home PC
-  // DIARY_DATA_DIR keeps the diary on disk; without it a production server is in-memory.
+  // several workers, so builds get a fresh in-memory database. On the home PC the
+  // diary lives on disk in DIARY_DATA_DIR, or in data/ next to the server.
   const building =
     process.env.npm_lifecycle_event === "build" || process.env.NEXT_PHASE === "phase-production-build";
-  const dataDir = process.env.DIARY_DATA_DIR?.trim() || (process.env.NODE_ENV === "production" ? "" : ".pglite");
-  const db = new PGlite(building || dataDir === "" ? undefined : dataDir);
+  const dataDir = process.env.DIARY_DATA_DIR?.trim() || (process.env.NODE_ENV === "production" ? "data" : ".pglite");
+  const db = new PGlite(building ? undefined : dataDir);
   try {
     await db.exec("create table if not exists schema_migrations (name text primary key)");
     const done = new Set(
