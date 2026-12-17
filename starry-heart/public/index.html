@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Для Кристины</title>
+<meta name="theme-color" content="#070b1f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffe2a8;
+    --glow: #ffd27a;
+    --text: #f4efff;
+    --muted: rgba(244, 239, 255, .62);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    color: var(--text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 15%, rgba(120, 80, 200, .28), transparent 70%),
+      radial-gradient(ellipse 70% 45% at 85% 80%, rgba(40, 90, 190, .28), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 60% 40%, rgba(200, 90, 160, .12), transparent 70%),
+      linear-gradient(180deg, #050816 0%, #0b1030 55%, #1a1240 100%);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+  /* ---------- Вступление ---------- */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+  .intro.hide { opacity: 0; visibility: hidden; }
+  .intro .name { font-family: "Marck Script", cursive; font-size: clamp(54px, 15vw, 88px); color: var(--gold); text-shadow: 0 0 24px rgba(255, 210, 122, .45); opacity: 0; animation: rise 1.6s .3s ease forwards; }
+  .intro p { font-size: clamp(21px, 5.6vw, 27px); line-height: 1.35; max-width: 420px; opacity: 0; animation: rise 1.6s 1.4s ease forwards; }
+  .intro p + p { animation-delay: 2.6s; color: var(--muted); font-style: italic; font-size: clamp(18px, 4.8vw, 22px); }
+  .intro button { margin-top: 18px; opacity: 0; animation: rise 1.4s 3.8s ease forwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .soft-btn {
+    font: inherit;
+    font-size: 20px;
+    letter-spacing: .5px;
+    color: var(--text);
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 226, 168, .45);
+    border-radius: 999px;
+    padding: 12px 28px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 0 24px rgba(255, 210, 122, .15);
+    transition: background .3s, box-shadow .3s, transform .2s;
+  }
+  .soft-btn:hover { background: rgba(255, 255, 255, .14); box-shadow: 0 0 34px rgba(255, 210, 122, .3); }
+  .soft-btn:active { transform: scale(.97); }
+
+  /* ---------- Небо с особыми звёздами ---------- */
+  .stage { position: fixed; inset: 0; z-index: 10; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+  .stage.on { opacity: 1; pointer-events: auto; }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .lines path {
+    fill: none;
+    stroke: rgba(255, 226, 168, .75);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px rgba(255, 210, 122, .8));
+  }
+  .lines .fill { fill: rgba(255, 150, 190, 0); stroke: none; filter: none; transition: fill 2.5s ease; }
+  .lines .fill.on { fill: rgba(255, 150, 190, .08); }
+
+  .star {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .star::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, .9), 0 0 18px 6px rgba(170, 190, 255, .45);
+    animation: breathe 2.8s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    transition: background .6s, box-shadow .6s, transform .6s;
+  }
+  .star::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    background:
+      linear-gradient(90deg, transparent 46%, rgba(255,255,255,.75) 50%, transparent 54%),
+      linear-gradient(0deg, transparent 46%, rgba(255,255,255,.75) 50%, transparent 54%);
+    -webkit-mask: radial-gradient(circle, #000 0 20%, transparent 70%);
+    mask: radial-gradient(circle, #000 0 20%, transparent 70%);
+    opacity: .55;
+    animation: breathe 2.8s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes breathe { 0%,100% { transform: scale(.8); opacity: .75; } 50% { transform: scale(1.15); opacity: 1; } }
+  .star.open::before {
+    background: var(--gold);
+    box-shadow: 0 0 8px 3px rgba(255, 226, 168, 1), 0 0 26px 10px rgba(255, 190, 90, .55);
+    animation: none;
+    transform: scale(1.05);
+  }
+  .star.open::after { animation: none; opacity: .9; filter: sepia(1) saturate(3) hue-rotate(-10deg); }
+  .star:focus-visible { outline: 1px dashed var(--gold); outline-offset: 2px; }
+
+  .hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: max(16px, env(safe-area-inset-top));
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: .4px;
+    color: var(--muted);
+    pointer-events: none;
+    transition: opacity .8s;
+  }
+  .hud b { color: var(--gold); font-weight: 600; }
+  .hud small { display: block; font-style: italic; font-size: 15px; margin-top: 2px; }
+
+  /* ---------- Записка ---------- */
+  .card-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 5, 18, .45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .5s, visibility .5s;
+  }
+  .card-wrap.on { opacity: 1; visibility: visible; pointer-events: auto; }
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 26px 24px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 226, 168, .3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45), 0 0 40px rgba(255, 210, 122, .08);
+    transform: translateY(18px) scale(.97);
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .card-wrap.on .card { transform: none; }
+  .card .kind { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .card .msg { font-size: clamp(23px, 6vw, 27px); line-height: 1.35; font-weight: 500; }
+  .card .num { margin-top: 18px; font-size: 14px; color: var(--muted); font-style: italic; }
+  .card .close { margin-top: 18px; font-size: 17px; padding: 9px 22px; }
+
+  /* ---------- Финал ---------- */
+  .finale {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    z-index: 20;
+    text-align: center;
+    padding: 0 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease, visibility 2s;
+  }
+  .finale.on { opacity: 1; visibility: visible; }
+  .finale .name { font-family: "Marck Script", cursive; font-size: clamp(40px, 11vw, 58px); color: var(--gold); text-shadow: 0 0 20px rgba(255, 210, 122, .5); line-height: 1.1; }
+  .finale p { font-size: clamp(20px, 5.2vw, 24px); line-height: 1.35; max-width: 440px; margin: 6px auto 0; }
+  .finale .sign { font-family: "Marck Script", cursive; font-size: 26px; color: #ffb3cf; margin-top: 8px; }
+  .finale .row { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .finale .soft-btn { font-size: 16px; padding: 8px 18px; }
+  @media (max-width: 360px) {
+    .finale { padding: 0 14px; }
+    .finale .row { gap: 8px; }
+    .finale .soft-btn { font-size: 15px; padding: 7px 12px; }
+  }
+
+  .together { font-size: 18px; font-style: italic; color: var(--muted); letter-spacing: .3px; }
+  .together b { color: var(--gold); font-style: normal; font-weight: 600; }
+  .intro .together { opacity: 0; animation: rise 1.6s 3.2s ease forwards; }
+  .finale .together { margin-top: 6px; }
+
+  /* ---------- Луна: записка дня ---------- */
+  .moon {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    width: 46px;
+    height: 46px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .moon::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    box-shadow: inset -8px 3px 0 0 #ffe7b0;
+    filter: drop-shadow(0 0 8px rgba(255, 220, 150, .75));
+    transform: rotate(-20deg);
+  }
+  .moon.new::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb3cf;
+    box-shadow: 0 0 8px 2px rgba(255, 150, 190, .8);
+    animation: breathe 2s ease-in-out infinite;
+  }
+  .diary-link {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+  }
+  .diary-link svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #ffe7b0;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(255, 220, 150, .7));
+  }
+  .diary-link circle { fill: #ffb3cf; stroke: none; }
+  .moon:focus-visible { outline: 1px dashed var(--gold); outline-offset: 2px; border-radius: 50%; }
+
+  /* ---------- Желание ---------- */
+  .wish {
+    position: fixed;
+    left: 50%;
+    bottom: max(26px, env(safe-area-inset-bottom));
+    z-index: 25;
+    font-size: 18px;
+    padding: 10px 22px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 10px);
+    transition: opacity .6s, visibility .6s, transform .6s;
+  }
+  .wish.top { bottom: auto; top: max(16px, env(safe-area-inset-top)); }
+  .wish.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .wish.on:active { transform: translate(-50%, 0) scale(.97); }
+
+  .spark {
+    position: fixed;
+    z-index: 15;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 6px 2px rgba(255, 210, 122, .8);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star::before, .star::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<section class="intro" id="intro">
+  <div class="name">Кристина</div>
+  <p>Это небо я зажёг для тебя, золотце.</p>
+  <p>Здесь спрятаны слова, которые я хочу, чтобы ты помнила всегда, особенно когда тревожно.</p>
+  <div class="together" id="together-intro" hidden></div>
+  <button class="soft-btn" id="start" type="button">Открыть небо</button>
+</section>
+
+<main class="stage" id="stage" aria-label="Звёздное небо">
+  <svg class="lines" id="lines" aria-hidden="true"><path class="fill" id="heart-fill" d=""/><path id="heart-line" d=""/></svg>
+  <div class="hud" id="hud"></div>
+  <button class="moon" id="moon" type="button" aria-label="Записка на сегодня"></button>
+  <a class="diary-link" href="diary.html" aria-label="Дневник"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></a>
+</main>
+
+<button class="soft-btn wish" id="wish" type="button">✦ Загадай желание</button>
+
+<div class="card-wrap" id="card-wrap" role="dialog" aria-modal="true" aria-labelledby="card-msg">
+  <div class="card">
+    <div class="kind" id="card-kind"></div>
+    <div class="msg" id="card-msg"></div>
+    <div class="num" id="card-num"></div>
+    <button class="soft-btn close" id="card-close" type="button">Закрыть</button>
+  </div>
+</div>
+
+<section class="finale" id="finale">
+  <div class="name">Золотце моё,</div>
+  <p>ни о чём не переживай. Я рядом — сегодня, завтра и всегда.</p>
+  <div class="together" id="together-finale" hidden></div>
+  <div class="sign">Люблю тебя</div>
+  <div class="row">
+    <button class="soft-btn" id="reread" type="button">Перечитать звёзды</button>
+    <button class="soft-btn" id="restart" type="button">Начать сначала</button>
+  </div>
+</section>
+
+<script>
+  const MESSAGES = [
+    ["Почему я тебя люблю", "За то, как ты смеёшься — так, что хочется смеяться всем вокруг."],
+    ["Если тревожно", "Золотце, сделай медленный вдох и такой же выдох. Всё, что тебя сейчас волнует, решаемо. И решать это ты будешь не одна."],
+    ["Почему я тебя люблю", "За твою доброту. Ты замечаешь то, мимо чего другие проходят."],
+    ["Помни", "Тебе не нужно быть идеальной. Мне нужна именно ты — настоящая."],
+    ["Если тяжёлый день", "Плохие дни заканчиваются. А я остаюсь."],
+    ["Почему я тебя люблю", "За то, что с тобой даже самый обычный вечер становится любимым."],
+    ["Обещаю", "Что бы ни случилось — я на твоей стороне. Всегда."],
+    ["Если не спится", "Закрой глаза и представь, что я рядом и держу тебя за руку. Потому что так и есть."],
+    ["Почему я тебя люблю", "За то, как ты на меня смотришь. В эти моменты я чувствую себя самым счастливым."],
+    ["Помни", "Ты сильнее, чем думаешь. Я видел это много раз."],
+    ["Если страшно", "Не нужно знать, чем всё закончится. Достаточно знать, что мы вместе."],
+    ["Почему я тебя люблю", "За то, что с тобой спокойно. Ты — мой дом."],
+    ["Обещаю", "Я не исчезну, не отвернусь и не перестану тебя любить."],
+    ["Просто так", "Ты моё золотце. Я очень счастлив, что ты у меня есть."]
+  ];
+  // Дата, с которой вы вместе, в формате "ГГГГ-ММ-ДД". null скрывает счётчик
+  const TOGETHER_SINCE = "2023-05-11";
+
+  // Записка дня под луной: каждый день следующая по кругу
+  const DAILY = [
+    "Золотце, сегодня просто будь собой — этого более чем достаточно.",
+    "Если сегодня что-то пойдёт не так — это не страшно. Вечером я всё равно буду рядом.",
+    "Я сейчас думаю о тебе. Да, прямо сейчас.",
+    "Не забудь сегодня поесть, выпить воды и хотя бы раз улыбнуться. Последнее — для меня.",
+    "Ты не обязана всё успеть. Успей главное — береги себя.",
+    "Сегодня отличный день, чтобы обнять меня. Впрочем, как и любой другой.",
+    "Ты делаешь мою жизнь теплее. Каждый день.",
+    "Если тревога постучится — скажи ей, что у тебя есть я.",
+    "Ты умница. Даже в те дни, когда сама в это не веришь.",
+    "Маленькое напоминание: тебя очень любят.",
+    "Сделай сегодня что-нибудь приятное только для себя. Это приказ, золотце.",
+    "Мне повезло больше всех: у меня есть ты.",
+    "Всё, что тебя тревожит, мы решим вместе. По одному шагу.",
+    "Ты красивая. И сегодня тоже, даже если так не кажется.",
+    "Я горжусь тобой. Чаще, чем говорю вслух.",
+    "Дыши глубже. Ты справляешься лучше, чем думаешь.",
+    "Сегодня я снова выбираю тебя. И завтра тоже.",
+    "Если устала — отдохни. Мир подождёт, а я тем более.",
+    "Твоя улыбка — моё любимое время суток.",
+    "Не сравнивай себя ни с кем. Ты одна такая.",
+    "Я рядом, даже когда мы не рядом.",
+    "Сегодня можно не быть сильной. Можно просто прийти ко мне.",
+    "Ты — моё самое тёплое место на свете.",
+    "Пусть сегодня случится что-то хорошее. А если нет — я это устрою.",
+    "Ни о чём не переживай. Правда.",
+    "Спасибо, что ты есть. Просто спасибо.",
+    "Каждый день с тобой — подарок, который я не устаю открывать.",
+    "Помни: плохое настроение — это погода, а не климат.",
+    "Ты заслуживаешь всего самого лучшего. И я постараюсь.",
+    "Улыбнись. Где-то я улыбаюсь тебе в ответ.",
+    "Что бы ни случилось сегодня — завтра будет новый день, золотце. И я в нём тоже буду."
+  ];
+
+  // Ответы падающей звезды
+  const WISHES = [
+    "Загадала? Не говори вслух. Но я сделаю всё, чтобы оно сбылось.",
+    "Звёзды услышали. А я тем более.",
+    "Это желание уже в пути. Я лично прослежу.",
+    "Если оно про нас — считай, уже сбылось.",
+    "Хорошее желание. Я это чувствую.",
+    "Записал на небе. Почерк у звёзд красивый, не перепутают.",
+    "Пусть сбудется. А пока — я рядом.",
+    "Даже если не сбудется сразу — я подожду вместе с тобой."
+  ];
+
+  const N = MESSAGES.length;
+  const STORE = "kristina-stars-v1";
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Фоновое небо ---------- */
+  const sky = document.getElementById("sky");
+  const ctx = sky.getContext("2d");
+  let W = 0, H = 0, DPR = 1, dust = [], meteors = [], px = 0, py = 0, tx = 0, ty = 0;
+
+  function resizeSky() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    sky.width = W * DPR; sky.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const count = Math.round(W * H / 2600);
+    dust = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() < .9 ? Math.random() * .9 + .2 : Math.random() * 1.4 + .8,
+      a: Math.random() * .6 + .2,
+      s: Math.random() * 1.5 + .4,
+      p: Math.random() * Math.PI * 2,
+      z: Math.random() * .8 + .2,
+      hue: Math.random() < .15 ? (Math.random() < .5 ? 220 : 35) : 0
+    }));
+  }
+
+  function drawSky(t) {
+    ctx.clearRect(0, 0, W, H);
+    px += (tx - px) * .04; py += (ty - py) * .04;
+    for (const d of dust) {
+      const tw = reduceMotion ? 1 : .55 + .45 * Math.sin(t / 1000 * d.s + d.p);
+      const x = d.x + px * d.z * 12, y = d.y + py * d.z * 12;
+      ctx.globalAlpha = d.a * tw;
+      ctx.fillStyle = d.hue ? `hsl(${d.hue}, 80%, 85%)` : "#fff";
+      ctx.beginPath(); ctx.arc(x, y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduceMotion && Math.random() < .004 && meteors.length < 2) {
+      meteors.push({ x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, vx: -(4 + Math.random() * 3), vy: 2 + Math.random() * 1.5, life: 1 });
+    }
+    for (const m of meteors) {
+      const tail = m.gold ? 30 : 18, col = m.gold ? "255,222,150" : "255,255,255";
+      const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * tail, m.y - m.vy * tail);
+      g.addColorStop(0, `rgba(${col},${Math.min(1, m.life)})`);
+      g.addColorStop(1, `rgba(${col},0)`);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = g; ctx.lineWidth = m.gold ? 2.6 : 1.6;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * tail, m.y - m.vy * tail); ctx.stroke();
+      if (m.gold) {
+        ctx.globalAlpha = Math.min(1, m.life);
+        ctx.fillStyle = "#fff6dc";
+        ctx.shadowColor = "rgba(255,210,122,.9)"; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(m.x, m.y, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      m.x += m.vx; m.y += m.vy; m.life -= m.gold ? .007 : .012;
+    }
+    meteors = meteors.filter(m => m.life > 0);
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawSky);
+  }
+  addEventListener("pointermove", e => { tx = e.clientX / W - .5; ty = e.clientY / H - .5; });
+  addEventListener("deviceorientation", e => {
+    if (e.gamma == null) return;
+    tx = Math.max(-.5, Math.min(.5, e.gamma / 60));
+    ty = Math.max(-.5, Math.min(.5, (e.beta - 45) / 60));
+  });
+
+  /* ---------- Особые звёзды в форме сердца ---------- */
+  const stage = document.getElementById("stage");
+  const hud = document.getElementById("hud");
+  const line = document.getElementById("heart-line");
+  const fill = document.getElementById("heart-fill");
+  const svg = document.getElementById("lines");
+  let opened = new Set(JSON.parse(localStorage.getItem(STORE) || "[]"));
+  let points = [], stars = [], finished = false;
+
+  // Порядок обхода контура сердца; сообщения раскиданы по звёздам вперемешку
+  const order = [...Array(N).keys()];
+  const msgFor = [6, 0, 9, 3, 12, 1, 7, 13, 4, 10, 2, 11, 5, 8];
+
+  function heartPoints() {
+    const finaleTop = document.getElementById("finale").getBoundingClientRect().top;
+    const top = Math.max(84, H * .14), bottom = Math.min(H - Math.max(250, H * .36), finaleTop - 28);
+    const size = Math.min(W * .42, (bottom - top) / 2.05, 230);
+    const cx = W / 2, cy = (top + bottom) / 2 - size * .05;
+    const curve = t => ({
+      x: 16 * Math.pow(Math.sin(t), 3),
+      y: 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
+    });
+    // Равный шаг по длине дуги, иначе звёзды слипаются у ложбинки и у кончика
+    const STEPS = 720, pts = [curve(0)], acc = [0];
+    for (let k = 1; k <= STEPS; k++) {
+      const p = curve(Math.PI * 2 * k / STEPS), q = pts[k - 1];
+      pts.push(p); acc.push(acc[k - 1] + Math.hypot(p.x - q.x, p.y - q.y));
+    }
+    const total = acc[STEPS];
+    let k = 0;
+    return order.map(i => {
+      const target = total * i / N;
+      while (acc[k + 1] < target) k++;
+      const p = pts[k];
+      return { x: cx + (p.x / 16) * size, y: cy - (p.y / 16) * size };
+    });
+  }
+
+  function layout() {
+    points = heartPoints();
+    stars.forEach((s, i) => { s.style.left = points[i].x + "px"; s.style.top = points[i].y + "px"; });
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const d = "M" + points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L") + " Z";
+    line.setAttribute("d", d);
+    fill.setAttribute("d", d);
+    const len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = finished ? 0 : len;
+  }
+
+  function buildStars() {
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "star";
+      b.style.setProperty("--d", (Math.random() * 2.8).toFixed(2) + "s");
+      b.setAttribute("aria-label", `Звезда ${i + 1}`);
+      if (opened.has(i)) b.classList.add("open");
+      b.addEventListener("click", () => openStar(i));
+      stage.appendChild(b);
+      stars.push(b);
+    }
+  }
+
+  function updateHud() {
+    if (finished) { hud.style.opacity = 0; return; }
+    hud.style.opacity = 1;
+    hud.innerHTML = opened.size === 0
+      ? "<b>14 звёзд</b> ждут тебя<small>нажимай на самые яркие</small>"
+      : `Открыто <b>${opened.size}</b> из ${N}<small>${opened.size < N ? "продолжай, их ещё много" : ""}</small>`;
+  }
+
+  /* ---------- Записки ---------- */
+  const wrap = document.getElementById("card-wrap");
+  let pendingFinale = false;
+
+  function sparkle(x, y) {
+    if (reduceMotion) return;
+    for (let k = 0; k < 14; k++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px"; s.style.top = y + "px";
+      document.body.appendChild(s);
+      const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 40;
+      s.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r}px)) scale(.2)`, opacity: 0 }
+      ], { duration: 700 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => s.remove();
+    }
+  }
+
+  function showCard(kind, msg, num) {
+    document.getElementById("card-kind").textContent = kind;
+    document.getElementById("card-msg").textContent = msg;
+    document.getElementById("card-num").textContent = num;
+    wrap.classList.add("on");
+    document.getElementById("card-close").focus({ preventScroll: true });
+  }
+
+  function openStar(i) {
+    const [kind, msg] = MESSAGES[msgFor[i]];
+    const wasNew = !opened.has(i);
+    opened.add(i);
+    localStorage.setItem(STORE, JSON.stringify([...opened]));
+    stars[i].classList.add("open");
+    sparkle(points[i].x, points[i].y);
+    showCard(kind, msg, finished ? "" : `звезда ${opened.size} из ${N}`);
+    pendingFinale = wasNew && opened.size === N && !finished;
+    updateHud();
+  }
+
+  /* ---------- Записка дня ---------- */
+  const moon = document.getElementById("moon");
+  const DAILY_SEEN = "kristina-daily-seen";
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  const dayNumber = Math.round(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 864e5 - now.getTimezoneOffset() / 1440);
+  if (localStorage.getItem(DAILY_SEEN) !== todayKey) moon.classList.add("new");
+  moon.addEventListener("click", () => {
+    localStorage.setItem(DAILY_SEEN, todayKey);
+    moon.classList.remove("new");
+    const r = moon.getBoundingClientRect();
+    sparkle(r.left + r.width / 2, r.top + r.height / 2);
+    const date = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+    showCard("Записка на сегодня", DAILY[dayNumber % DAILY.length], `${date} · завтра будет новая`);
+  });
+
+  /* ---------- Падающая звезда для желания ---------- */
+  const wishBtn = document.getElementById("wish");
+  let wishHide = 0, lastWish = -1;
+  function scheduleWish(delay) { setTimeout(launchWish, delay); }
+  function launchWish() {
+    if (document.hidden || wrap.classList.contains("on")) return scheduleWish(4000);
+    meteors.push({ gold: true, x: W * (.55 + Math.random() * .35), y: H * (.05 + Math.random() * .15), vx: -(3 + Math.random() * 1.5), vy: 1.6 + Math.random(), life: 1.3 });
+    wishBtn.classList.toggle("top", finale.classList.contains("on"));
+    wishBtn.classList.add("on");
+    clearTimeout(wishHide);
+    wishHide = setTimeout(() => wishBtn.classList.remove("on"), 8000);
+    scheduleWish(30000 + Math.random() * 25000);
+  }
+  wishBtn.addEventListener("click", () => {
+    wishBtn.classList.remove("on");
+    let k;
+    do { k = Math.floor(Math.random() * WISHES.length); } while (k === lastWish);
+    lastWish = k;
+    showCard("Желание", WISHES[k], "");
+  });
+
+  /* ---------- Сколько мы вместе ---------- */
+  function daysWord(n) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "день";
+    if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return "дня";
+    return "дней";
+  }
+  if (TOGETHER_SINCE) {
+    const [y, m, d] = TOGETHER_SINCE.split("-").map(Number);
+    const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(y, m - 1, d)) / 864e5);
+    if (days >= 0) {
+      for (const id of ["together-intro", "together-finale"]) {
+        const el = document.getElementById(id);
+        el.innerHTML = `мы вместе уже <b>${days}</b> ${daysWord(days)}`;
+        el.hidden = false;
+      }
+    }
+  }
+
+  function closeCard() {
+    if (!wrap.classList.contains("on")) return;
+    wrap.classList.remove("on");
+    if (pendingFinale) { pendingFinale = false; setTimeout(() => showFinale(true), 600); }
+  }
+  document.getElementById("card-close").addEventListener("click", closeCard);
+  wrap.addEventListener("click", e => { if (e.target === wrap) closeCard(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+
+  /* ---------- Финал: звёзды соединяются в сердце ---------- */
+  const finale = document.getElementById("finale");
+  function showFinale(animate) {
+    finished = true;
+    updateHud();
+    const len = line.getTotalLength();
+    line.style.transition = animate && !reduceMotion ? "stroke-dashoffset 4.5s ease-in-out" : "none";
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = 0;
+    setTimeout(() => fill.classList.add("on"), animate ? 3800 : 0);
+    setTimeout(() => finale.classList.add("on"), animate ? 4300 : 300);
+  }
+
+  document.getElementById("reread").addEventListener("click", () => {
+    finale.classList.remove("on");
+    hud.style.opacity = 1;
+    hud.innerHTML = "Нажимай на любую звезду<small>они все теперь твои</small>";
+    setTimeout(() => { if (!wrap.classList.contains("on")) finale.classList.add("on"); }, 15000);
+  });
+  document.getElementById("restart").addEventListener("click", () => {
+    localStorage.removeItem(STORE);
+    opened = new Set();
+    finished = false;
+    stars.forEach(s => s.classList.remove("open"));
+    finale.classList.remove("on");
+    fill.classList.remove("on");
+    line.style.transition = "stroke-dashoffset 1.2s ease";
+    line.style.strokeDashoffset = line.getTotalLength();
+    updateHud();
+  });
+
+  /* ---------- Старт ---------- */
+  resizeSky();
+  requestAnimationFrame(drawSky);
+  buildStars();
+  layout();
+  if (document.fonts) document.fonts.ready.then(layout);
+  addEventListener("resize", () => { resizeSky(); layout(); });
+
+  function enter() {
+    document.getElementById("intro").classList.add("hide");
+    stage.classList.add("on");
+    updateHud();
+    if (opened.size === N) showFinale(false);
+    scheduleWish(12000);
+  }
+  document.getElementById("start").addEventListener("click", enter);
+</script>
+</body>
+</html>

@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Дневник золотца</title>
+<meta name="theme-color" content="#070b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Дневник">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffe2a8;
+    --text: #f4efff;
+    --muted: rgba(244, 239, 255, .62);
+    --line: rgba(255, 226, 168, .28);
+    --lyrica: #b9a3ff;
+    --weed: #8fe3b0;
+    --alcohol: #ffc46b;
+    --pink: #ffb3cf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100dvh;
+    color: var(--text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18px;
+    background: #070b1f;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(120, 80, 200, .28), transparent 70%),
+      radial-gradient(ellipse 70% 45% at 85% 85%, rgba(40, 90, 190, .28), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 60% 45%, rgba(200, 90, 160, .1), transparent 70%),
+      linear-gradient(180deg, #050816 0%, #0b1030 55%, #1a1240 100%);
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  header { text-align: center; padding: 0 0 14px; }
+  .back {
+    display: inline-block;
+    font-size: 16px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 4px;
+  }
+  header .top { text-align: left; }
+  .back:hover { color: var(--gold); }
+  h1 { font-family: "Marck Script", cursive; font-weight: 400; font-size: 46px; color: var(--gold); text-shadow: 0 0 20px rgba(255, 210, 122, .45); line-height: 1.15; }
+  .sub { color: var(--muted); font-style: italic; font-size: 17px; }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .04));
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .label { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+  .soft-btn {
+    font-size: 17px;
+    letter-spacing: .3px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 226, 168, .45);
+    border-radius: 999px;
+    padding: 9px 20px;
+    box-shadow: 0 0 20px rgba(255, 210, 122, .12);
+    transition: background .25s, transform .15s;
+  }
+  .soft-btn:hover { background: rgba(255, 255, 255, .14); }
+  .soft-btn:active { transform: scale(.97); }
+  .soft-btn.gold { background: rgba(255, 210, 122, .2); border-color: var(--gold); }
+  .soft-btn.danger { border-color: rgba(255, 140, 160, .55); color: #ffc3cf; }
+
+  /* ---------- Календарь ---------- */
+  .month-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .month-head h2 { font-weight: 500; font-size: 24px; text-transform: capitalize; }
+  .nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); font-size: 20px; line-height: 1; }
+  .weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .weekdays div { text-align: center; font-size: 13px; color: var(--muted); letter-spacing: 1px; padding-bottom: 4px; }
+  .day {
+    position: relative;
+    aspect-ratio: 1 / 1.08;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 5px;
+    font-size: 18px;
+    transition: background .2s, border-color .2s;
+  }
+  .day.empty { background: none; pointer-events: none; }
+  .day.future { opacity: .45; }
+  .day.today { border-color: rgba(255, 226, 168, .55); }
+  .day.today .n { color: var(--gold); font-weight: 600; }
+  .day.sel { background: rgba(255, 210, 122, .16); border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 210, 122, .25); }
+  .day.care::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 6px var(--pink);
+  }
+  .dots { display: flex; gap: 3px; margin-top: auto; margin-bottom: 7px; min-height: 7px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+  .dot.lyrica { background: var(--lyrica); color: var(--lyrica); }
+  .dot.weed { background: var(--weed); color: var(--weed); }
+  .dot.alcohol { background: var(--alcohol); color: var(--alcohol); }
+  .dot.note { background: none; width: auto; height: auto; box-shadow: none; font-size: 10px; line-height: 7px; color: var(--pink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 12px; font-size: 15px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- День ---------- */
+  .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .day-head h3 { font-weight: 500; font-size: 23px; }
+  .day-head h3::first-letter { text-transform: uppercase; }
+  .care-note {
+    border: 1px solid rgba(255, 179, 207, .45);
+    background: rgba(255, 150, 190, .1);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .care-note b { font-family: "Marck Script", cursive; font-weight: 400; color: var(--pink); font-size: 21px; display: block; margin-bottom: 2px; }
+  .entries { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .07);
+    text-align: left;
+    width: 100%;
+  }
+  .entry .badge { width: 12px; height: 12px; border-radius: 50%; }
+  .entry .what { font-size: 18px; line-height: 1.2; }
+  .entry .what small { display: block; color: var(--muted); font-size: 15px; font-style: italic; margin-top: 2px; }
+  .entry .time { color: var(--muted); font-size: 16px; }
+  .nothing { color: var(--muted); font-style: italic; text-align: center; padding: 6px 0 12px; }
+  .add-row { display: flex; justify-content: center; margin-bottom: 14px; }
+  textarea {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+    background: rgba(5, 8, 22, .45);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 17px;
+    line-height: 1.35;
+    outline: none;
+  }
+  textarea:focus, input:focus { border-color: var(--gold); }
+  .saved { font-size: 14px; color: var(--muted); font-style: italic; height: 18px; text-align: right; margin-top: 4px; transition: opacity .4s; }
+
+  /* ---------- Итоги ---------- */
+  .stats { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .stat { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 17px; }
+  .stat .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+  .stat .bar i { display: block; height: 100%; border-radius: 3px; }
+  .stat .val { color: var(--muted); font-size: 16px; text-align: right; }
+  .stat-clean { margin-top: 10px; text-align: center; font-style: italic; color: var(--muted); }
+  .stat-clean b { color: var(--gold); font-style: normal; }
+
+  /* ---------- Копия ---------- */
+  .backup p { color: var(--muted); font-size: 16px; line-height: 1.35; margin: 8px 0 12px; }
+  .backup .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .backup.warn { border-color: rgba(255, 179, 207, .55); }
+  #import-file { display: none; }
+
+  /* ---------- Форма записи ---------- */
+  .sheet-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(3, 5, 18, .55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .35s, visibility .35s;
+  }
+  .sheet-wrap.on { opacity: 1; visibility: visible; pointer-events: auto; }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    background: linear-gradient(170deg, rgba(40, 34, 84, .97), rgba(16, 18, 48, .98));
+    border: 1px solid var(--line);
+    border-bottom: none;
+    transform: translateY(30px);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .sheet-wrap.on .sheet { transform: none; }
+  .sheet h3 { font-family: "Marck Script", cursive; font-weight: 400; font-size: 32px; color: var(--gold); text-align: center; margin-bottom: 12px; }
+  .field { margin-bottom: 14px; }
+  .field > .label { display: block; margin-bottom: 8px; }
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cat {
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .05);
+    border-radius: 16px;
+    padding: 12px 6px 10px;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .cat i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+  .cat.on { border-color: currentColor; background: rgba(255, 255, 255, .1); box-shadow: 0 0 18px -4px currentColor; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 17px;
+  }
+  .chip.on { border-color: var(--gold); background: rgba(255, 210, 122, .18); color: var(--gold); }
+  .amount { display: flex; align-items: center; gap: 10px; }
+  .amount button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); font-size: 24px; line-height: 1; }
+  .amount input, .time-input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    font-size: 24px;
+    background: rgba(5, 8, 22, .45);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 8px;
+    outline: none;
+    color-scheme: dark;
+  }
+  .time-input { font-size: 20px; text-align: left; }
+  .presets { margin-top: 8px; }
+  .sheet-actions { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-top: 6px; }
+  .sheet-actions .right { display: flex; gap: 8px; margin-left: auto; }
+
+  /* ---------- Напоминания ---------- */
+  .reminders { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 8px 0 10px; }
+  .reminders .nothing { padding: 2px 0 4px; }
+  .rem {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 12px;
+    border-radius: 14px;
+    background: rgba(255, 210, 122, .07);
+    border: 1px solid rgba(255, 226, 168, .2);
+  }
+  .rem .open { display: contents; background: none; border: none; text-align: left; }
+  .rem .bell-ico { width: 18px; height: 18px; color: var(--gold); }
+  .rem .txt { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+  .rem .txt small { display: block; color: var(--muted); font-size: 15px; font-style: italic; margin-top: 2px; }
+  .rem .cal { font-size: 14px; padding: 5px 10px; white-space: nowrap; }
+  .field.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .field.two label { display: block; min-width: 0; }
+  .field.two input { padding-left: 6px; padding-right: 4px; font-size: 18px; }
+  .field.two .label { display: block; margin-bottom: 8px; }
+  .field.two input { margin-top: 0; }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .check i {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .05);
+    display: grid;
+    place-items: center;
+  }
+  .check.on { color: var(--text); }
+  .check.on i { background: rgba(255, 210, 122, .25); border-color: var(--gold); }
+  .check.on i::after { content: "✓"; color: var(--gold); font-size: 15px; font-style: normal; }
+  .dot.remind { background: none; border: 1.5px solid var(--gold); width: 7px; height: 7px; box-shadow: 0 0 6px rgba(255, 210, 122, .7); }
+
+  .alarm-wrap { align-items: center; padding: 20px; }
+  .alarm {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    padding: 26px 22px 22px;
+    border-radius: 24px;
+    background: linear-gradient(170deg, rgba(48, 40, 98, .97), rgba(18, 20, 52, .98));
+    border: 1px solid rgba(255, 226, 168, .45);
+    box-shadow: 0 0 60px rgba(255, 210, 122, .18), 0 24px 60px rgba(0, 0, 0, .5);
+    transform: scale(.94);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .alarm-wrap.on .alarm { transform: none; }
+  .alarm .bell {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px;
+    background: var(--gold);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 0 8px rgba(255, 210, 122, .8));
+    animation: ring 1.2s ease-in-out 2;
+  }
+  @keyframes ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+  .alarm-text { font-size: 24px; line-height: 1.35; margin: 10px 0 20px; overflow-wrap: anywhere; }
+
+  .login-wrap { z-index: 70; background: rgba(5, 8, 22, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .login-title { font-family: "Marck Script", cursive; font-weight: 400; font-size: 46px; color: var(--gold); text-shadow: 0 0 20px rgba(255, 210, 122, .45); }
+  .login-sub { color: var(--muted); font-style: italic; margin: 4px 0 16px; }
+  .login-pass { text-align: center; letter-spacing: 3px; }
+  .login-err { min-height: 24px; margin: 8px 0 6px; color: #ffc3cf; font-size: 16px; }
+  #sync-status[data-state="offline"], #sync-status[data-state="locked"] { color: #ffc3cf; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 60;
+    transform: translate(-50%, 20px);
+    background: rgba(30, 26, 66, .95);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 16px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s, transform .35s;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 360px) {
+    .day { font-size: 16px; border-radius: 10px; }
+    .dot { width: 6px; height: 6px; }
+    h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="top"><a class="back" href="./">← к звёздам</a></div>
+    <h1>Дневник</h1>
+    <div class="sub" id="sync-status" data-state="sync">открываю…</div>
+  </header>
+
+  <section class="glass" aria-label="Календарь">
+    <div class="month-head">
+      <button class="nav-btn" id="prev" type="button" aria-label="Предыдущий месяц">‹</button>
+      <h2 id="month-title"></h2>
+      <button class="nav-btn" id="next" type="button" aria-label="Следующий месяц">›</button>
+    </div>
+    <div class="weekdays"><div>пн</div><div>вт</div><div>ср</div><div>чт</div><div>пт</div><div>сб</div><div>вс</div></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="glass" aria-label="Выбранный день">
+    <div class="day-head"><h3 id="day-title"></h3></div>
+    <div id="care"></div>
+    <ul class="entries" id="entries"></ul>
+    <div class="add-row"><button class="soft-btn gold" id="add" type="button">+ Добавить запись</button></div>
+    <span class="label">Напоминания</span>
+    <ul class="reminders" id="reminders"></ul>
+    <div class="add-row"><button class="soft-btn" id="add-reminder" type="button">+ Напоминание</button></div>
+    <span class="label">Заметка дня</span>
+    <textarea id="day-note" placeholder="Как прошёл день, что чувствовала, что запомнилось…" style="margin-top:8px"></textarea>
+    <div class="saved" id="note-saved"></div>
+  </section>
+
+  <section class="glass" aria-label="Итоги месяца">
+    <span class="label" id="stats-title">Итоги месяца</span>
+    <div class="stats" id="stats"></div>
+    <div class="stat-clean" id="clean"></div>
+  </section>
+
+  <section class="glass backup" id="backup">
+    <span class="label">Копия дневника</span>
+    <p id="backup-text"></p>
+    <div class="row">
+      <button class="soft-btn" id="export" type="button">Сохранить копию</button>
+      <button class="soft-btn" id="import" type="button">Загрузить копию</button>
+      <input type="file" id="import-file" accept="application/json,.json">
+    </div>
+    <p>Добавь дневник на экран «Домой», и он будет открываться как приложение: в Safari «Поделиться» → «На экран Домой».</p>
+    <div class="row"><button class="soft-btn danger" id="logout" type="button">Выйти на этом устройстве</button></div>
+  </section>
+</div>
+
+<div class="sheet-wrap" id="sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <form class="sheet" id="sheet">
+    <h3 id="sheet-title">Новая запись</h3>
+    <div class="field">
+      <span class="label">Что</span>
+      <div class="cats" id="f-cats"></div>
+    </div>
+    <div class="field" id="f-kind-field">
+      <span class="label">Какое</span>
+      <div class="chips" id="f-kinds"></div>
+    </div>
+    <div class="field">
+      <span class="label">Сколько</span>
+      <div class="amount">
+        <button type="button" id="f-minus" aria-label="Меньше">−</button>
+        <input id="f-amount" type="number" inputmode="decimal" min="0" step="any" aria-label="Количество">
+        <button type="button" id="f-plus" aria-label="Больше">+</button>
+      </div>
+      <div class="chips presets" id="f-presets"></div>
+      <div class="chips presets" id="f-units"></div>
+    </div>
+    <div class="field">
+      <span class="label">Во сколько</span>
+      <input class="time-input" id="f-time" type="time" step="60" style="margin-top:2px">
+    </div>
+    <div class="field">
+      <span class="label">Заметка</span>
+      <textarea id="f-note" placeholder="Необязательно" style="min-height:64px;margin-top:2px"></textarea>
+    </div>
+    <div class="sheet-actions">
+      <button class="soft-btn danger" id="f-delete" type="button" hidden>Удалить</button>
+      <div class="right">
+        <button class="soft-btn" id="f-cancel" type="button">Отмена</button>
+        <button class="soft-btn gold" type="submit">Сохранить</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="sheet-wrap" id="rsheet-wrap" role="dialog" aria-modal="true" aria-labelledby="rsheet-title">
+  <form class="sheet" id="rsheet">
+    <h3 id="rsheet-title">Напоминание</h3>
+    <div class="field">
+      <span class="label">О чём напомнить</span>
+      <textarea id="r-text" placeholder="Например: выпить воды, позвонить маме, лечь спать пораньше" style="min-height:70px;margin-top:2px" required></textarea>
+    </div>
+    <div class="field two">
+      <label><span class="label">Дата</span><input class="time-input" id="r-date" type="date" required></label>
+      <label><span class="label">Время</span><input class="time-input" id="r-time" type="time" step="60" required></label>
+    </div>
+    <div class="field">
+      <span class="label">Повторять</span>
+      <div class="chips" id="r-repeat"></div>
+    </div>
+    <div class="field">
+      <button type="button" class="check on" id="r-cal" aria-pressed="true"><i></i>Добавить в календарь телефона, чтобы пришло уведомление</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="soft-btn danger" id="r-delete" type="button" hidden>Удалить</button>
+      <div class="right">
+        <button class="soft-btn" id="r-cancel" type="button">Отмена</button>
+        <button class="soft-btn gold" type="submit">Сохранить</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="sheet-wrap alarm-wrap" id="alarm-wrap" role="alertdialog" aria-modal="true" aria-labelledby="alarm-text">
+  <div class="alarm">
+    <div class="bell" aria-hidden="true"></div>
+    <div class="label" id="alarm-when">Напоминание</div>
+    <div class="alarm-text" id="alarm-text"></div>
+    <button class="soft-btn gold" id="alarm-ok" type="button">Хорошо</button>
+  </div>
+</div>
+
+<div class="sheet-wrap alarm-wrap login-wrap" id="login-wrap" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <form class="alarm" id="login-form">
+    <h3 id="login-title" class="login-title">Дневник</h3>
+    <p class="login-sub">Он только для нас двоих. Введи наш пароль.</p>
+    <input class="time-input login-pass" id="login-pass" type="password" autocomplete="current-password" aria-label="Пароль" required>
+    <div class="login-err" id="login-err" role="alert"></div>
+    <button class="soft-btn gold" type="submit">Войти</button>
+    <div style="margin-top:14px"><a class="back" href="/">← к звёздам</a></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  /* ---------- Категории ---------- */
+  const CATS = {
+    lyrica: {
+      name: "Лирика", color: "var(--lyrica)",
+      kinds: [],
+      units: ["мг", "капс."],
+      unit: "мг",
+      presets: { "мг": [75, 150, 300], "капс.": [1, 2] },
+      step: { "мг": 25, "капс.": 1 }
+    },
+    weed: {
+      name: "Трава", color: "var(--weed)",
+      kinds: ["косяк", "вейп", "бонг", "съедобное"],
+      kindUnit: { "косяк": "шт", "вейп": "затяжек", "бонг": "раз", "съедобное": "мг" },
+      units: ["шт", "затяжек", "раз", "мг", "г"],
+      unit: "шт",
+      presets: { "шт": [0.5, 1, 2], "затяжек": [2, 5, 10], "раз": [1, 2, 3], "мг": [5, 10, 20], "г": [0.3, 0.5, 1] },
+      step: { "шт": 0.5, "затяжек": 1, "раз": 1, "мг": 5, "г": 0.1 }
+    },
+    alcohol: {
+      name: "Алкоголь", color: "var(--alcohol)",
+      kinds: ["вино", "пиво", "шампанское", "коктейль", "крепкое"],
+      kindUnit: { "вино": "бокал", "пиво": "мл", "шампанское": "бокал", "коктейль": "шт", "крепкое": "шот" },
+      units: ["бокал", "мл", "шот", "шт"],
+      unit: "бокал",
+      presets: { "бокал": [1, 2, 3], "мл": [330, 500, 1000], "шот": [1, 2, 3], "шт": [1, 2, 3] },
+      step: { "бокал": 1, "мл": 50, "шот": 1, "шт": 1 }
+    }
+  };
+  const CAT_KEYS = Object.keys(CATS);
+
+  // Формы для 1 / 2–4 / 5+ ; единицы без форм (мг, мл, шт…) не склоняются
+  const UNIT_FORMS = {
+    "бокал": ["бокал", "бокала", "бокалов"],
+    "шот": ["шот", "шота", "шотов"],
+    "затяжек": ["затяжка", "затяжки", "затяжек"],
+    "раз": ["раз", "раза", "раз"]
+  };
+  function unitFor(n, unit) {
+    const f = UNIT_FORMS[unit];
+    if (!f) return unit;
+    if (!Number.isInteger(n)) return f[1];
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return f[0];
+    if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1];
+    return f[2];
+  }
+
+  /* ---------- Хранилище ----------
+     Формат рассчитан на перенос в базу: записи и заметки с id и временем изменения,
+     удалённое помечается deleted, чтобы при слиянии копий оно не воскресало. */
+  const KEY = "kristina-diary-v1";
+  const BACKUP_KEY = "kristina-diary-last-backup";
+  let db = { version: 1, entries: [], notes: {}, reminders: [], updated: 0 };
+  const REPEATS = { none: "один раз", daily: "каждый день", weekly: "каждую неделю" };
+
+  function idbOpen() {
+    return new Promise((res, rej) => {
+      if (!("indexedDB" in window)) return rej(new Error("no idb"));
+      const r = indexedDB.open("kristina-diary", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function idbGet() {
+    const d = await idbOpen();
+    return new Promise(res => {
+      const q = d.transaction("kv").objectStore("kv").get(KEY);
+      q.onsuccess = () => res(q.result || null);
+      q.onerror = () => res(null);
+    });
+  }
+  async function idbPut(value) {
+    const d = await idbOpen();
+    d.transaction("kv", "readwrite").objectStore("kv").put(value, KEY);
+  }
+
+  function readLocal() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; }
+  }
+  function saveLocal() {
+    const json = JSON.stringify(db);
+    try { localStorage.setItem(KEY, json); } catch {}
+    idbPut(json).catch(() => {});
+  }
+  function persist() {
+    db.updated = Date.now();
+    saveLocal();
+    scheduleSync();
+  }
+
+  /* ---------- Сервер ----------
+     Телефон хранит копию и отправляет на сервер всё, что изменилось с прошлой отправки.
+     Сервер оставляет более позднюю правку и возвращает полный дневник, включая записи второго телефона. */
+  const PUSHED = "kristina-diary-pushed";
+  let syncTimer = 0, syncing = false, syncAgain = false, authed = null;
+
+  function scheduleSync(delay = 600) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(sync, delay);
+  }
+  function maxUpdated() {
+    let m = 0;
+    for (const e of db.entries) m = Math.max(m, e.updated || 0);
+    for (const r of db.reminders || []) m = Math.max(m, r.updated || 0);
+    for (const n of Object.values(db.notes)) m = Math.max(m, n.updated || 0);
+    return m;
+  }
+  function changedSince(t) {
+    return {
+      entries: db.entries.filter(e => (e.updated || 0) > t),
+      reminders: (db.reminders || []).filter(r => (r.updated || 0) > t),
+      notes: Object.fromEntries(Object.entries(db.notes).filter(([, n]) => (n.updated || 0) > t))
+    };
+  }
+  function setStatus(state) {
+    const el = document.getElementById("sync-status");
+    el.dataset.state = state;
+    el.textContent = {
+      ok: "всё бережно хранится на сервере",
+      sync: "сохраняю…",
+      offline: "нет связи — сохраню, когда появится",
+      locked: "нужно войти"
+    }[state];
+  }
+  async function sync() {
+    if (authed === false) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true;
+    const since = Number(localStorage.getItem(PUSHED)) || 0;
+    const sentUpTo = maxUpdated();
+    const changes = changedSince(since);
+    if (changes.entries.length || changes.reminders.length || Object.keys(changes.notes).length) setStatus("sync");
+    try {
+      const r = await fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(changes)
+      });
+      if (r.status === 401) { authed = false; setStatus("locked"); showLogin(); return; }
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      authed = true;
+      localStorage.setItem(PUSHED, String(sentUpTo));
+      if (validDb(data)) {
+        db = merge(db, clean(data));
+        saveLocal();
+        renderAll();
+      }
+      setStatus("ok");
+    } catch {
+      setStatus("offline");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(sync, 15000);
+    } finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; scheduleSync(100); }
+    }
+  }
+
+  function showLogin() {
+    document.getElementById("login-wrap").classList.add("on");
+    setTimeout(() => document.getElementById("login-pass").focus(), 350);
+  }
+  document.getElementById("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = document.getElementById("login-err");
+    const btn = e.target.querySelector("button[type=submit]");
+    err.textContent = "";
+    btn.disabled = true;
+    try {
+      const r = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ password: document.getElementById("login-pass").value })
+      });
+      if (r.ok) {
+        authed = true;
+        document.getElementById("login-pass").value = "";
+        document.getElementById("login-wrap").classList.remove("on");
+        localStorage.removeItem(PUSHED);
+        await sync();
+        toast("Добро пожаловать, золотце");
+      } else {
+        err.textContent = {
+          401: "Пароль не подошёл",
+          429: "Слишком много попыток — подожди 15 минут",
+          503: "Пароль ещё не задан. Попроси его настроить"
+        }[r.status] || "Что-то пошло не так, попробуй ещё раз";
+      }
+    } catch {
+      err.textContent = "Нет связи с сервером";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function logout() {
+    if (!confirm("Выйти на этом устройстве? Записи останутся на сервере, а из этого телефона будут стёрты.")) return;
+    await sync();
+    if (document.getElementById("sync-status").dataset.state !== "ok") {
+      toast("Нет связи — сначала дождись сохранения на сервере");
+      return;
+    }
+    try { await fetch("/api/logout", { method: "POST", credentials: "same-origin" }); } catch {}
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(PUSHED);
+    try { indexedDB.deleteDatabase("kristina-diary"); } catch {}
+    location.reload();
+  }
+
+  function merge(a, b) {
+    const out = { version: 1, entries: [], notes: {}, reminders: [], updated: Math.max(a.updated || 0, b.updated || 0) };
+    const map = new Map();
+    for (const e of [...(a.entries || []), ...(b.entries || [])]) {
+      const cur = map.get(e.id);
+      if (!cur || (e.updated || 0) > (cur.updated || 0)) map.set(e.id, e);
+    }
+    out.entries = [...map.values()];
+    const rem = new Map();
+    for (const r of [...(a.reminders || []), ...(b.reminders || [])]) {
+      const cur = rem.get(r.id);
+      if (!cur || (r.updated || 0) > (cur.updated || 0)) rem.set(r.id, r);
+    }
+    out.reminders = [...rem.values()];
+    for (const src of [a.notes || {}, b.notes || {}]) {
+      for (const [date, n] of Object.entries(src)) {
+        if (!out.notes[date] || (n.updated || 0) > (out.notes[date].updated || 0)) out.notes[date] = n;
+      }
+    }
+    return out;
+  }
+
+  function validDb(x) {
+    return x && typeof x === "object" && Array.isArray(x.entries) && x.notes && typeof x.notes === "object";
+  }
+  function clean(x) {
+    const entries = x.entries.filter(e => e && typeof e.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && CATS[e.cat]).map(e => ({
+      id: e.id, date: e.date, time: String(e.time || "").slice(0, 5), cat: e.cat,
+      kind: String(e.kind || ""), amount: Number(e.amount) || 0, unit: String(e.unit || ""),
+      note: String(e.note || ""), created: Number(e.created) || 0, updated: Number(e.updated) || 0,
+      ...(e.deleted ? { deleted: true } : {})
+    }));
+    const notes = {};
+    for (const [d, n] of Object.entries(x.notes)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && n) notes[d] = { text: String(n.text || ""), updated: Number(n.updated) || 0 };
+    }
+    const reminders = (Array.isArray(x.reminders) ? x.reminders : [])
+      .filter(r => r && typeof r.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^\d{2}:\d{2}$/.test(r.time))
+      .map(r => ({
+        id: r.id, date: r.date, time: r.time, text: String(r.text || ""),
+        repeat: REPEATS[r.repeat] ? r.repeat : "none",
+        created: Number(r.created) || 0, updated: Number(r.updated) || 0,
+        ...(r.deleted ? { deleted: true } : {})
+      }));
+    return { version: 1, entries, notes, reminders, updated: Number(x.updated) || 0 };
+  }
+
+  async function load() {
+    const local = readLocal();
+    let fromIdb = null;
+    try { const raw = await idbGet(); fromIdb = raw ? JSON.parse(raw) : null; } catch {}
+    const parts = [local, fromIdb].filter(validDb).map(clean);
+    db = parts.reduce((acc, p) => merge(acc, p), db);
+    if (parts.length) saveLocal();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  }
+
+  /* ---------- Даты ---------- */
+  const pad = n => String(n).padStart(2, "0");
+  const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const fromKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+  const today = () => keyOf(new Date());
+  const nowTime = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const fmtNum = n => String(Math.round(n * 100) / 100).replace(".", ",");
+
+  let view = new Date(); view.setDate(1);
+  let selected = today();
+
+  const live = () => db.entries.filter(e => !e.deleted);
+  const entriesOn = date => live().filter(e => e.date === date).sort((a, b) => a.time.localeCompare(b.time));
+  const needsCare = list => list.some(e => e.cat === "lyrica") && list.some(e => e.cat === "alcohol");
+
+  /* ---------- Календарь ---------- */
+  const grid = document.getElementById("grid");
+  function renderCalendar() {
+    const y = view.getFullYear(), m = view.getMonth();
+    document.getElementById("month-title").textContent = view.toLocaleDateString("ru-RU", { month: "long", year: "numeric" }).replace(" г.", "");
+    grid.textContent = "";
+    const shift = (new Date(y, m, 1).getDay() + 6) % 7;
+    const days = new Date(y, m + 1, 0).getDate();
+    const byDate = {};
+    for (const e of live()) (byDate[e.date] ||= []).push(e);
+    for (let i = 0; i < shift; i++) {
+      const c = document.createElement("div"); c.className = "day empty"; grid.appendChild(c);
+    }
+    const t = today();
+    for (let d = 1; d <= days; d++) {
+      const k = `${y}-${pad(m + 1)}-${pad(d)}`;
+      const list = byDate[k] || [];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "day";
+      if (k === t) b.classList.add("today");
+      if (k > t) b.classList.add("future");
+      if (k === selected) b.classList.add("sel");
+      if (needsCare(list)) b.classList.add("care");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = d; b.appendChild(n);
+      const dots = document.createElement("span"); dots.className = "dots";
+      for (const c of CAT_KEYS) if (list.some(e => e.cat === c)) { const s = document.createElement("i"); s.className = "dot " + c; dots.appendChild(s); }
+      if (liveReminders().some(r => r.date === k)) { const s = document.createElement("i"); s.className = "dot remind"; dots.appendChild(s); }
+      if (db.notes[k] && db.notes[k].text.trim()) { const s = document.createElement("i"); s.className = "dot note"; s.textContent = "♥"; dots.appendChild(s); }
+      b.appendChild(dots);
+      const names = CAT_KEYS.filter(c => list.some(e => e.cat === c)).map(c => CATS[c].name).join(", ");
+      b.setAttribute("aria-label", `${d}${names ? ": " + names : ""}`);
+      b.addEventListener("click", () => { selected = k; renderAll(); });
+      grid.appendChild(b);
+    }
+  }
+  document.getElementById("prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderCalendar(); renderStats(); });
+  document.getElementById("next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderCalendar(); renderStats(); });
+
+  const legend = document.getElementById("legend");
+  for (const c of CAT_KEYS) {
+    const s = document.createElement("span");
+    s.innerHTML = `<i class="dot ${c}"></i>`;
+    s.append(CATS[c].name);
+    legend.appendChild(s);
+  }
+  legend.insertAdjacentHTML("beforeend", '<span><i class="dot remind"></i>напоминание</span><span><i class="dot note">♥</i>заметка</span>');
+
+  /* ---------- День ---------- */
+  function describe(e) {
+    const amount = e.amount ? `${fmtNum(e.amount)} ${unitFor(e.amount, e.unit)}` : "";
+    return [CATS[e.cat].name + (e.kind ? ` · ${e.kind}` : ""), amount].filter(Boolean).join(" — ");
+  }
+  function renderDay() {
+    const d = fromKey(selected);
+    document.getElementById("day-title").textContent = d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+    const list = entriesOn(selected);
+    const care = document.getElementById("care");
+    care.textContent = "";
+    if (needsCare(list)) {
+      const box = document.createElement("div");
+      box.className = "care-note";
+      box.innerHTML = "<b>Золотце, я рядом</b>Сегодня и лирика, и алкоголь — вместе они сильно давят на дыхание. Пожалуйста, не добавляй больше, выпей воды и не оставайся одна. Если станет плохо — сразу звони мне или 103.";
+      care.appendChild(box);
+    }
+    const ul = document.getElementById("entries");
+    ul.textContent = "";
+    if (!list.length) {
+      const li = document.createElement("li"); li.className = "nothing"; li.textContent = "В этот день записей нет"; ul.appendChild(li);
+    }
+    for (const e of list) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "entry";
+      const badge = document.createElement("i"); badge.className = "badge"; badge.style.background = CATS[e.cat].color; badge.style.boxShadow = `0 0 10px ${CATS[e.cat].color}`;
+      const what = document.createElement("span"); what.className = "what"; what.textContent = describe(e);
+      if (e.note) { const sm = document.createElement("small"); sm.textContent = e.note; what.appendChild(sm); }
+      const time = document.createElement("span"); time.className = "time"; time.textContent = e.time;
+      b.append(badge, what, time);
+      b.addEventListener("click", () => openSheet(e));
+      li.appendChild(b); ul.appendChild(li);
+    }
+    renderReminders();
+    const note = document.getElementById("day-note");
+    if (document.activeElement !== note) note.value = (db.notes[selected] && db.notes[selected].text) || "";
+  }
+
+  let noteTimer = 0;
+  document.getElementById("day-note").addEventListener("input", e => {
+    const text = e.target.value, date = selected;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => {
+      db.notes[date] = { text, updated: Date.now() };
+      persist();
+      renderCalendar();
+      const s = document.getElementById("note-saved");
+      s.textContent = "сохранено"; s.style.opacity = 1;
+      setTimeout(() => s.style.opacity = 0, 1500);
+    }, 500);
+  });
+
+  /* ---------- Итоги месяца ---------- */
+  function renderStats() {
+    const y = view.getFullYear(), m = view.getMonth();
+    const prefix = `${y}-${pad(m + 1)}-`;
+    document.getElementById("stats-title").textContent = "Итоги: " + view.toLocaleDateString("ru-RU", { month: "long" });
+    const month = live().filter(e => e.date.startsWith(prefix));
+    const box = document.getElementById("stats");
+    box.textContent = "";
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const t = today();
+    const pastDays = t.startsWith(prefix) ? Number(t.slice(8)) : (t > prefix ? daysInMonth : 0);
+    for (const c of CAT_KEYS) {
+      const list = month.filter(e => e.cat === c);
+      const days = new Set(list.map(e => e.date)).size;
+      const totals = {};
+      for (const e of list) if (e.amount) totals[e.unit] = (totals[e.unit] || 0) + e.amount;
+      const row = document.createElement("div"); row.className = "stat";
+      const name = document.createElement("span");
+      name.innerHTML = `<i class="dot ${c}" style="display:inline-block;margin-right:8px"></i>`;
+      name.append(CATS[c].name);
+      const bar = document.createElement("span"); bar.className = "bar";
+      const fillEl = document.createElement("i"); fillEl.style.width = (days / daysInMonth * 100) + "%"; fillEl.style.background = CATS[c].color; bar.appendChild(fillEl);
+      const val = document.createElement("span"); val.className = "val";
+      const parts = Object.entries(totals).map(([u, v]) => `${fmtNum(v)} ${unitFor(v, u)}`);
+      val.textContent = days ? `${days} дн.${parts.length ? " · " + parts.join(", ") : ""}` : "—";
+      row.append(name, bar, val);
+      box.appendChild(row);
+    }
+    const busy = new Set(month.filter(e => e.date <= t).map(e => e.date)).size;
+    const free = Math.max(0, pastDays - busy);
+    document.getElementById("clean").innerHTML = pastDays ? `чистых дней: <b>${free}</b> из ${pastDays}` : "";
+  }
+
+  /* ---------- Копия ---------- */
+  function renderBackup() {
+    const last = Number(localStorage.getItem(BACKUP_KEY)) || 0;
+    document.getElementById("backup-text").textContent =
+      "Записи хранятся на сервере, а в телефоне — их копия, чтобы дневник открывался и без интернета. "
+      + "Файл-копию можно сохранить на всякий случай. Через «Загрузить копию» переносятся записи из старого дневника."
+      + (last ? ` Последняя копия: ${new Date(last).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}.` : "");
+  }
+
+  async function exportBackup() {
+    const json = JSON.stringify({ app: "kristina-diary", exported: new Date().toISOString(), ...db }, null, 2);
+    const name = `dnevnik-${today()}.json`;
+    const file = new File([json], name, { type: "application/json" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
+        await navigator.share({ files: [file], title: "Дневник" });
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(file); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+      localStorage.setItem(BACKUP_KEY, Date.now());
+      renderBackup();
+      toast("Копия сохранена");
+    } catch (err) {
+      if (err && err.name !== "AbortError") toast("Не получилось сохранить копию");
+    }
+  }
+  document.getElementById("export").addEventListener("click", exportBackup);
+  document.getElementById("import").addEventListener("click", () => document.getElementById("import-file").click());
+  document.getElementById("import-file").addEventListener("change", async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!validDb(data)) throw new Error("bad");
+      const before = live().length;
+      db = merge(db, clean(data));
+      localStorage.removeItem(PUSHED);
+      persist();
+      renderAll();
+      toast(`Копия загружена, новых записей: ${Math.max(0, live().length - before)}`);
+    } catch {
+      toast("Это не похоже на копию дневника");
+    }
+  });
+
+  /* ---------- Форма ---------- */
+  const wrap = document.getElementById("sheet-wrap");
+  const form = { id: null, cat: "lyrica", kind: "", unit: "мг" };
+  const $ = id => document.getElementById(id);
+
+  function chip(text, on, onClick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (on ? " on" : ""); b.textContent = text;
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function renderForm() {
+    const c = CATS[form.cat];
+    const cats = $("f-cats"); cats.textContent = "";
+    for (const k of CAT_KEYS) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cat" + (k === form.cat ? " on" : "");
+      b.style.color = CATS[k].color;
+      const i = document.createElement("i"); i.style.background = CATS[k].color;
+      const s = document.createElement("span"); s.style.color = "var(--text)"; s.textContent = CATS[k].name;
+      b.append(i, s);
+      b.addEventListener("click", () => {
+        if (form.cat === k) return;
+        form.cat = k; form.kind = ""; form.unit = CATS[k].unit;
+        $("f-amount").value = "";
+        renderForm();
+      });
+      cats.appendChild(b);
+    }
+    $("f-kind-field").hidden = !c.kinds.length;
+    const kinds = $("f-kinds"); kinds.textContent = "";
+    for (const k of c.kinds) kinds.appendChild(chip(k, form.kind === k, () => {
+      form.kind = form.kind === k ? "" : k;
+      if (form.kind && c.kindUnit && c.kindUnit[k] && !$("f-amount").value) form.unit = c.kindUnit[k];
+      renderForm();
+    }));
+    const presets = $("f-presets"); presets.textContent = "";
+    for (const p of c.presets[form.unit] || []) presets.appendChild(chip(`${fmtNum(p)} ${unitFor(p, form.unit)}`, Number($("f-amount").value) === p, () => { $("f-amount").value = p; renderForm(); }));
+    const units = $("f-units"); units.textContent = "";
+    for (const u of c.units) units.appendChild(chip(u, form.unit === u, () => { form.unit = u; renderForm(); }));
+  }
+  function stepAmount(dir) {
+    const c = CATS[form.cat], step = c.step[form.unit] || 1;
+    const v = Math.max(0, Math.round(((Number($("f-amount").value) || 0) + dir * step) * 100) / 100);
+    $("f-amount").value = v || "";
+    renderForm();
+  }
+  $("f-minus").addEventListener("click", () => stepAmount(-1));
+  $("f-plus").addEventListener("click", () => stepAmount(1));
+  $("f-amount").addEventListener("input", () => renderForm());
+
+  function openSheet(entry) {
+    form.id = entry ? entry.id : null;
+    form.cat = entry ? entry.cat : form.cat;
+    form.kind = entry ? entry.kind : "";
+    form.unit = entry ? entry.unit : CATS[form.cat].unit;
+    $("f-amount").value = entry && entry.amount ? entry.amount : "";
+    $("f-time").value = entry ? entry.time : (selected === today() ? nowTime() : "");
+    $("f-note").value = entry ? entry.note : "";
+    $("sheet-title").textContent = entry ? "Запись" : "Новая запись";
+    $("f-delete").hidden = !entry;
+    renderForm();
+    wrap.classList.add("on");
+  }
+  function closeSheet() { wrap.classList.remove("on"); }
+  $("add").addEventListener("click", () => openSheet(null));
+  $("f-cancel").addEventListener("click", closeSheet);
+  wrap.addEventListener("click", e => { if (e.target === wrap) closeSheet(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+  $("sheet").addEventListener("submit", e => {
+    e.preventDefault();
+    const now = Date.now();
+    const data = {
+      cat: form.cat, kind: form.kind, unit: form.unit,
+      amount: Math.max(0, Number($("f-amount").value) || 0),
+      time: $("f-time").value || "",
+      note: $("f-note").value.trim()
+    };
+    const hadCare = needsCare(entriesOn(selected));
+    if (form.id) {
+      const cur = db.entries.find(x => x.id === form.id);
+      Object.assign(cur, data, { updated: now });
+    } else {
+      db.entries.push({ id: uid(), date: selected, ...data, created: now, updated: now });
+    }
+    persist();
+    closeSheet();
+    renderAll();
+    toast(!hadCare && needsCare(entriesOn(selected)) ? "Сохранено. Золотце, побереги себя сегодня" : "Сохранено");
+  });
+  $("f-delete").addEventListener("click", () => {
+    if (!confirm("Удалить эту запись?")) return;
+    const cur = db.entries.find(x => x.id === form.id);
+    Object.assign(cur, { deleted: true, updated: Date.now() });
+    persist();
+    closeSheet();
+    renderAll();
+    toast("Запись удалена");
+  });
+
+  let toastTimer = 0;
+  function toast(text) {
+    const t = $("toast");
+    t.textContent = text; t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
+  }
+
+  /* ---------- Напоминания ---------- */
+  const liveReminders = () => (db.reminders || []).filter(r => !r.deleted);
+  function occursOn(r, k) {
+    if (k < r.date) return false;
+    if (r.repeat === "daily") return true;
+    if (r.repeat === "weekly") return fromKey(k).getDay() === fromKey(r.date).getDay();
+    return k === r.date;
+  }
+  const BELL_SVG = '<svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z"/></svg>';
+
+  function renderReminders() {
+    const ul = $("reminders");
+    ul.textContent = "";
+    const list = liveReminders().filter(r => occursOn(r, selected)).sort((a, b) => a.time.localeCompare(b.time));
+    if (!list.length) {
+      const li = document.createElement("li"); li.className = "nothing"; li.textContent = "На этот день напоминаний нет"; ul.appendChild(li);
+    }
+    for (const r of list) {
+      const li = document.createElement("li"); li.className = "rem";
+      const open = document.createElement("button"); open.type = "button"; open.className = "open";
+      open.insertAdjacentHTML("beforeend", BELL_SVG);
+      const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = r.text || "Напоминание";
+      const sm = document.createElement("small"); sm.textContent = `${r.time} · ${REPEATS[r.repeat]}`; txt.appendChild(sm);
+      open.appendChild(txt);
+      open.addEventListener("click", () => openReminder(r));
+      const cal = document.createElement("button"); cal.type = "button"; cal.className = "soft-btn cal"; cal.textContent = "в календарь";
+      cal.addEventListener("click", () => addToCalendar(r));
+      li.append(open, cal);
+      ul.appendChild(li);
+    }
+  }
+
+  const rwrap = $("rsheet-wrap");
+  const rform = { id: null, repeat: "none", cal: true };
+  function renderRepeat() {
+    const box = $("r-repeat"); box.textContent = "";
+    for (const [k, v] of Object.entries(REPEATS)) box.appendChild(chip(v, rform.repeat === k, () => { rform.repeat = k; renderRepeat(); }));
+    $("r-cal").classList.toggle("on", rform.cal);
+    $("r-cal").setAttribute("aria-pressed", rform.cal);
+  }
+  function openReminder(r) {
+    rform.id = r ? r.id : null;
+    rform.repeat = r ? r.repeat : "none";
+    rform.cal = !r;
+    $("r-text").value = r ? r.text : "";
+    $("r-date").value = r ? r.date : selected;
+    let t = "";
+    if (!r) { const d = new Date(Date.now() + 60 * 60 * 1000); t = `${pad(d.getHours())}:00`; }
+    $("r-time").value = r ? r.time : t;
+    $("rsheet-title").textContent = r ? "Напоминание" : "Новое напоминание";
+    $("r-delete").hidden = !r;
+    renderRepeat();
+    rwrap.classList.add("on");
+  }
+  const closeReminder = () => rwrap.classList.remove("on");
+  $("add-reminder").addEventListener("click", () => openReminder(null));
+  $("r-cancel").addEventListener("click", closeReminder);
+  $("r-cal").addEventListener("click", () => { rform.cal = !rform.cal; renderRepeat(); });
+  rwrap.addEventListener("click", e => { if (e.target === rwrap) closeReminder(); });
+
+  $("rsheet").addEventListener("submit", e => {
+    e.preventDefault();
+    const now = Date.now();
+    const data = { text: $("r-text").value.trim(), date: $("r-date").value, time: $("r-time").value, repeat: rform.repeat };
+    if (!data.text || !data.date || !data.time) return;
+    let r;
+    if (rform.id) {
+      r = db.reminders.find(x => x.id === rform.id);
+      Object.assign(r, data, { updated: now });
+    } else {
+      r = { id: uid(), ...data, created: now, updated: now };
+      db.reminders.push(r);
+    }
+    unfire(r.id);
+    persist();
+    closeReminder();
+    if (data.date !== selected && !occursOn(r, selected)) {
+      selected = data.date;
+      view = fromKey(data.date); view.setDate(1);
+    }
+    renderAll();
+    if (rform.cal) addToCalendar(r);
+    else toast("Напоминание сохранено");
+  });
+  $("r-delete").addEventListener("click", () => {
+    if (!confirm("Удалить напоминание? Если оно уже в календаре телефона, там его нужно удалить отдельно.")) return;
+    Object.assign(db.reminders.find(x => x.id === rform.id), { deleted: true, updated: Date.now() });
+    persist();
+    closeReminder();
+    renderAll();
+    toast("Напоминание удалено");
+  });
+
+  // Календарь телефона показывает уведомление даже при закрытом сайте
+  function icsEscape(s) { return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function icsFold(line) {
+    const enc = new TextEncoder();
+    let out = "", cur = "", bytes = 0;
+    for (const ch of line) {
+      const n = enc.encode(ch).length;
+      if (bytes + n > 73) { out += cur + "\r\n "; cur = ""; bytes = 1; }
+      cur += ch; bytes += n;
+    }
+    return out + cur;
+  }
+  function buildIcs(r) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const start = r.date.replace(/-/g, "") + "T" + r.time.replace(":", "") + "00";
+    const text = r.text || "Напоминание";
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//kristina-diary//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${r.id}@kristina-diary`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${start}`,
+      "DURATION:PT15M",
+      `SUMMARY:${icsEscape(text)}`,
+      "DESCRIPTION:Напоминание из дневника",
+      ...(r.repeat === "daily" ? ["RRULE:FREQ=DAILY"] : r.repeat === "weekly" ? ["RRULE:FREQ=WEEKLY"] : []),
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(text)}`, "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+  }
+  function addToCalendar(r) {
+    const blob = new Blob([buildIcs(r)], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `napominanie-${r.date}-${r.time.replace(":", "")}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast("Открой файл и нажми «Добавить в календарь»");
+  }
+
+  // Если дневник открыт в нужное время — напоминание всплывает прямо здесь
+  const FIRED = "kristina-diary-fired";
+  const firedMap = () => { try { return JSON.parse(localStorage.getItem(FIRED) || "{}"); } catch { return {}; } };
+  function unfire(id) { const m = firedMap(); delete m[id]; localStorage.setItem(FIRED, JSON.stringify(m)); }
+  const alarmQueue = [];
+  function checkReminders() {
+    const now = new Date(), k = keyOf(now), t = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const m = firedMap();
+    let changed = false;
+    for (const r of liveReminders()) {
+      if (!occursOn(r, k) || r.time > t || m[r.id] === k) continue;
+      const [hh, mm] = r.time.split(":").map(Number);
+      const due = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+      m[r.id] = k; changed = true;
+      if (now - due < 12 * 3600e3 && (r.updated || 0) < due.getTime()) alarmQueue.push(r);
+    }
+    if (changed) localStorage.setItem(FIRED, JSON.stringify(m));
+    showNextAlarm();
+  }
+  function showNextAlarm() {
+    const aw = $("alarm-wrap");
+    if (aw.classList.contains("on") || !alarmQueue.length) return;
+    const r = alarmQueue.shift();
+    $("alarm-when").textContent = `Золотце, напоминаю · ${r.time}`;
+    $("alarm-text").textContent = r.text || "Напоминание";
+    aw.classList.add("on");
+    if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+  }
+  $("alarm-ok").addEventListener("click", () => { $("alarm-wrap").classList.remove("on"); setTimeout(showNextAlarm, 400); });
+
+  function renderAll() { renderCalendar(); renderDay(); renderStats(); renderBackup(); }
+
+  // Другая вкладка или копия могла изменить данные
+  addEventListener("storage", e => { if (e.key === KEY) { const x = readLocal(); if (validDb(x)) { db = merge(db, clean(x)); renderAll(); } } });
+
+  /* ---------- Тихое звёздное небо ---------- */
+  const sky = document.getElementById("sky"), ctx = sky.getContext("2d");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, stars = [];
+  function resize() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    sky.width = W * dpr; sky.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 3200) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + .2, a: Math.random() * .6 + .2, s: Math.random() * 1.4 + .4, p: Math.random() * 6.3 }));
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      ctx.globalAlpha = s.a * (reduceMotion ? 1 : .55 + .45 * Math.sin(t / 1000 * s.s + s.p));
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  resize();
+  addEventListener("resize", resize);
+  requestAnimationFrame(draw);
+
+  document.getElementById("logout").addEventListener("click", logout);
+
+  load().then(() => {
+    renderAll();
+    sync();
+    checkReminders();
+    setInterval(checkReminders, 20000);
+    setInterval(() => { if (!document.hidden) sync(); }, 45000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkReminders(); sync(); } });
+    addEventListener("online", () => sync());
+  });
+</script>
+</body>
+</html>
